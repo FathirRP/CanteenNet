@@ -4,9 +4,9 @@
 
 @push('styles')
 <style>
-    /* ── 60/30/10: White / Yellow / Orange ── */
+    /* ── 60/30/10: White / Blue / Gold ── */
     .login-wrap {
-        background: linear-gradient(160deg, #FF8F00 0%, #FF6F00 40%, #E65100 100%);
+        background: linear-gradient(160deg, #2563EB 0%, #1A56DB 40%, #1E3A8A 100%);
         min-height: calc(100vh - 72px);
         display: flex;
         align-items: center;
@@ -84,7 +84,7 @@
         inset: 0;
         border-radius: 28px;
         z-index: 0;
-        background: linear-gradient(135deg, #FF8F00 0%, #E65100 50%, #BF360C 100%);
+        background: linear-gradient(135deg, #2563EB 0%, #1E3A8A 50%, #1E3A8A 100%);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -106,7 +106,7 @@
         letter-spacing: -1px;
     }
     .login-hero .hero-text h2 .excl {
-        color: #FFD54F;
+        color: #93C5FD;
     }
     .login-hero .hero-text p {
         color: rgba(255,255,255,0.7);
@@ -138,7 +138,7 @@
         margin-bottom: 1.5rem;
     }
     .login-form-panel .login-sub a {
-        color: #FF6F00;
+        color: #1A56DB;
         font-weight: 600;
         text-decoration: underline;
     }
@@ -147,14 +147,14 @@
     .login-avatar {
         width: 52px; height: 52px;
         border-radius: 50%;
-        background: #FFF8E1;
-        border: 2px solid #FFECB3;
+        background: #EFF6FF;
+        border: 2px solid #DBEAFE;
         display: flex; align-items:center; justify-content:center;
         margin: 0 auto 1.2rem;
     }
     .login-avatar i {
         font-size: 1.4rem;
-        color: #FF6F00;
+        color: #1A56DB;
     }
 
     /* Input groups */
@@ -183,8 +183,8 @@
     }
     .login-input-group .form-control:focus {
         background: #fff;
-        border-color: #FFD54F;
-        box-shadow: 0 0 0 3px rgba(255,193,7,0.12);
+        border-color: #93C5FD;
+        box-shadow: 0 0 0 3px rgba(26,86,219,0.12);
     }
     .login-input-group .form-control::placeholder {
         color: #bbb;
@@ -202,7 +202,7 @@
         z-index: 2;
         padding: 0;
     }
-    .login-input-group .toggle-pw:hover { color: #FF6F00; }
+    .login-input-group .toggle-pw:hover { color: #1A56DB; }
 
     /* Remember & forgot */
     .login-options {
@@ -216,8 +216,8 @@
         color: #888;
     }
     .login-options .form-check-input:checked {
-        background-color: #FF6F00;
-        border-color: #FF6F00;
+        background-color: #1A56DB;
+        border-color: #1A56DB;
     }
 
     /* Buttons row */
@@ -232,8 +232,8 @@
         align-items: center;
         justify-content: center;
         gap: 8px;
-        background: #FFF8E1;
-        border: 1.5px solid #FFECB3;
+        background: #EFF6FF;
+        border: 1.5px solid #DBEAFE;
         border-radius: 50px;
         padding: 0.7rem 1rem;
         font-weight: 600;
@@ -243,15 +243,15 @@
         transition: all 0.3s;
     }
     .btn-login-google:hover {
-        background: #FFECB3;
-        border-color: #FFD54F;
+        background: #DBEAFE;
+        border-color: #93C5FD;
         color: #333;
         transform: translateY(-1px);
-        box-shadow: 0 4px 16px rgba(255,193,7,0.15);
+        box-shadow: 0 4px 16px rgba(26,86,219,0.15);
     }
     .btn-login-submit {
         flex: 1;
-        background: linear-gradient(135deg, #FF8F00, #FF6F00);
+        background: linear-gradient(135deg, #2563EB, #1A56DB);
         color: #fff;
         border: none;
         border-radius: 50px;
@@ -266,7 +266,7 @@
     }
     .btn-login-submit:hover {
         transform: translateY(-1px);
-        box-shadow: 0 6px 24px rgba(255,111,0,0.35);
+        box-shadow: 0 6px 24px rgba(26,86,219,0.35);
         color: #fff;
     }
 
@@ -296,7 +296,7 @@
         font-size: 0.82rem;
     }
     .login-footer a {
-        color: #FF6F00;
+        color: #1A56DB;
         font-weight: 600;
         text-decoration: none;
     }
@@ -344,7 +344,7 @@
         inset: 0;
         border-radius: 28px;
         z-index: 0;
-        background: linear-gradient(135deg, #BF360C 0%, #E65100 100%);
+        background: linear-gradient(135deg, #1E3A8A 0%, #1E3A8A 100%);
         display: flex;
         align-items: center;
         justify-content: center;

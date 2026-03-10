@@ -5,7 +5,7 @@
 @push('styles')
 <style>
     .balance-hero {
-        background: linear-gradient(135deg, #FF8F00 0%, #FF6F00 50%, #E65100 100%);
+        background: linear-gradient(135deg, #2563EB 0%, #1A56DB 50%, #1E3A8A 100%);
         border-radius: 24px;
         padding: 2.2rem 2rem;
         color: #fff;
@@ -90,15 +90,15 @@
         transition: all 0.25s;
     }
     .amount-btn:hover {
-        border-color: #FFECB3;
-        background: #FFF8E1;
-        color: #FF6F00;
+        border-color: #DBEAFE;
+        background: #EFF6FF;
+        color: #1A56DB;
     }
     .amount-btn.active {
-        border-color: #FF6F00;
-        background: #FFF8E1;
-        color: #FF6F00;
-        box-shadow: 0 4px 16px rgba(255,111,0,0.12);
+        border-color: #1A56DB;
+        background: #EFF6FF;
+        color: #1A56DB;
+        box-shadow: 0 4px 16px rgba(26,86,219,0.12);
     }
 
     .topup-input {
@@ -113,8 +113,8 @@
     }
     .topup-input:focus {
         background: #fff;
-        border-color: #FFD54F;
-        box-shadow: 0 0 0 3px rgba(255,193,7,0.12);
+        border-color: #93C5FD;
+        box-shadow: 0 0 0 3px rgba(26,86,219,0.12);
         outline: none;
     }
     .topup-input-wrap {
@@ -131,7 +131,7 @@
     }
 
     .btn-topup {
-        background: linear-gradient(135deg, #FF8F00, #FF6F00);
+        background: linear-gradient(135deg, #2563EB, #1A56DB);
         color: #fff;
         border: none;
         border-radius: 14px;
@@ -143,13 +143,13 @@
     }
     .btn-topup:hover {
         transform: translateY(-2px);
-        box-shadow: 0 6px 24px rgba(255,111,0,0.35);
+        box-shadow: 0 6px 24px rgba(26,86,219,0.35);
         color: #fff;
     }
 
     .info-card {
-        background: #FFF8E1;
-        border: 1px solid #FFECB3;
+        background: #EFF6FF;
+        border: 1px solid #DBEAFE;
         border-radius: 16px;
         padding: 1.2rem;
     }
@@ -179,13 +179,13 @@
     }
     .req-table .table { margin-bottom: 0; }
     .req-table .table thead th {
-        background: #FFF8E1;
+        background: #EFF6FF;
         font-size: 0.78rem;
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.02em;
         color: #888;
-        border-bottom: 1px solid #FFECB3;
+        border-bottom: 1px solid #DBEAFE;
         padding: 0.75rem 1rem;
     }
     .req-table .table tbody td {
@@ -214,7 +214,7 @@
         <div class="col-lg-7">
             {{-- Top Up Form --}}
             <div class="topup-card">
-                <h5><i class="bi bi-plus-circle me-2" style="color:#FF6F00;"></i>Top Up Saldo</h5>
+                <h5><i class="bi bi-plus-circle me-2" style="color:#1A56DB;"></i>Top Up Saldo</h5>
 
                 <form action="{{ route('balance.topup') }}" method="POST">
                     @csrf
@@ -249,7 +249,7 @@
         <div class="col-lg-5">
             {{-- Info --}}
             <div class="info-card mb-3">
-                <h6><i class="bi bi-info-circle me-1" style="color:#FF6F00;"></i> Tentang Saldo Virtual</h6>
+                <h6><i class="bi bi-info-circle me-1" style="color:#1A56DB;"></i> Tentang Saldo Virtual</h6>
                 <ul>
                     <li>Saldo virtual digunakan untuk membayar pesanan di kantin.</li>
                     <li>Permintaan top-up harus <strong>disetujui admin</strong> terlebih dahulu.</li>
@@ -275,7 +275,7 @@
     <div class="req-table mt-4">
         <div style="padding:1rem 1.2rem;border-bottom:1px solid #eee;">
             <h5 style="margin:0;font-weight:800;font-size:1rem;color:#1a1a1a;">
-                <i class="bi bi-clock-history me-1" style="color:#FF6F00;"></i> Riwayat Permintaan Top-Up
+                <i class="bi bi-clock-history me-1" style="color:#1A56DB;"></i> Riwayat Permintaan Top-Up
             </h5>
         </div>
         <div class="table-responsive">
@@ -292,7 +292,7 @@
                     @forelse($topupRequests as $req)
                         <tr>
                             <td>{{ $req->created_at->format('d M Y, H:i') }}</td>
-                            <td style="font-weight:700;color:#FF6F00;">Rp {{ number_format($req->amount, 0, ',', '.') }}</td>
+                            <td style="font-weight:700;color:#1A56DB;">Rp {{ number_format($req->amount, 0, ',', '.') }}</td>
                             <td>
                                 @switch($req->status)
                                     @case('pending')

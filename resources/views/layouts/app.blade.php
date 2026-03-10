@@ -14,13 +14,24 @@
     <!-- Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <style>
+        /* ═══════════════════════════════════════════
+           60/30/10 — Pangeran Biru Color Palette
+           60% White  : #FFFFFF, #F8FAFC, #F0F5FF
+           30% Blue   : #1A56DB, #2563EB, #3B82F6
+           10% Gold   : #FBBF24, #F59E0B, #60A5FA
+        ═══════════════════════════════════════════ */
         :root {
-            --cn-primary: #e85d04;
-            --cn-primary-dark: #dc2f02;
-            --cn-secondary: #003049;
-            --cn-accent: #fcbf49;
-            --cn-light: #fef9ef;
-            --cn-success: #2d6a4f;
+            --cn-primary: #1A56DB;
+            --cn-primary-dark: #1E3A8A;
+            --cn-primary-light: #3B82F6;
+            --cn-secondary: #0F172A;
+            --cn-accent: #FBBF24;
+            --cn-accent-dark: #F59E0B;
+            --cn-light: #F0F5FF;
+            --cn-blue-bg: #EFF6FF;
+            --cn-blue-border: #DBEAFE;
+            --cn-success: #059669;
+            --cn-white: #FFFFFF;
         }
         body {
             font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -36,37 +47,47 @@
             letter-spacing: -0.5px;
         }
         .navbar {
-            background-color: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+            background-color: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            box-shadow: 0 2px 16px rgba(26,86,219,0.06);
+            border-bottom: 1px solid var(--cn-blue-border);
         }
         .navbar .nav-link {
             font-weight: 500;
             font-size: 0.92rem;
             transition: color 0.2s;
+            color: #475569;
         }
         .navbar .nav-link:hover {
             color: var(--cn-primary) !important;
         }
         .navbar .nav-link.active {
             color: var(--cn-primary) !important;
+            font-weight: 600;
         }
         .btn-primary {
-            background-color: var(--cn-primary);
-            border-color: var(--cn-primary);
+            background: linear-gradient(135deg, var(--cn-primary-light), var(--cn-primary));
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s;
         }
         .btn-primary:hover {
-            background-color: var(--cn-primary-dark);
-            border-color: var(--cn-primary-dark);
+            background: linear-gradient(135deg, var(--cn-primary), var(--cn-primary-dark));
+            transform: translateY(-1px);
+            box-shadow: 0 4px 18px rgba(26,86,219,0.3);
         }
         .btn-outline-primary {
             color: var(--cn-primary);
             border-color: var(--cn-primary);
+            border-radius: 12px;
+            font-weight: 600;
         }
         .btn-outline-primary:hover {
             background-color: var(--cn-primary);
             border-color: var(--cn-primary);
+            box-shadow: 0 4px 12px rgba(26,86,219,0.2);
         }
         .badge-status {
             font-size: 0.75rem;
@@ -74,18 +95,18 @@
         }
         /* --- Glass Card --- */
         .card, .glass-card {
-            background: rgba(255,255,255,0.55);
+            background: rgba(255,255,255,0.75);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255,255,255,0.6);
+            border: 1px solid var(--cn-blue-border);
             border-radius: 18px;
-            box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+            box-shadow: 0 4px 24px rgba(26,86,219,0.05);
             transition: transform 0.25s ease, box-shadow 0.25s ease;
             overflow: hidden;
         }
         .card:hover, .glass-card:hover {
             transform: translateY(-3px);
-            box-shadow: 0 8px 32px rgba(232,93,4,0.10);
+            box-shadow: 0 8px 32px rgba(26,86,219,0.10);
         }
         .card-menu .card-img-top {
             height: 200px;
@@ -94,36 +115,36 @@
 
         /* --- Glass Table --- */
         .glass-table {
-            background: rgba(255,255,255,0.55);
+            background: rgba(255,255,255,0.75);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255,255,255,0.6);
+            border: 1px solid var(--cn-blue-border);
             border-radius: 18px;
-            box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+            box-shadow: 0 4px 24px rgba(26,86,219,0.05);
             overflow: hidden;
         }
         .glass-table .table {
             margin-bottom: 0;
         }
         .glass-table .table thead th {
-            background: rgba(232,93,4,0.04);
-            border-bottom: 1px solid rgba(232,93,4,0.08);
+            background: var(--cn-blue-bg);
+            border-bottom: 1px solid var(--cn-blue-border);
             font-weight: 700;
             font-size: 0.82rem;
             text-transform: uppercase;
             letter-spacing: 0.02em;
-            color: #555;
+            color: #475569;
             padding: 0.85rem 1rem;
         }
         .glass-table .table tbody td {
             padding: 0.8rem 1rem;
             vertical-align: middle;
-            border-bottom: 1px solid rgba(0,0,0,0.04);
+            border-bottom: 1px solid rgba(26,86,219,0.04);
             font-size: 0.88rem;
             color: #444;
         }
         .glass-table .table tbody tr:hover {
-            background: rgba(232,93,4,0.02);
+            background: rgba(26,86,219,0.02);
         }
         .glass-table .table tfoot td {
             padding: 0.85rem 1rem;
@@ -131,8 +152,8 @@
 
         /* --- Glass Header --- */
         .card-header-glass {
-            background: rgba(232,93,4,0.04);
-            border-bottom: 1px solid rgba(232,93,4,0.08);
+            background: var(--cn-blue-bg);
+            border-bottom: 1px solid var(--cn-blue-border);
             padding: 1rem 1.2rem;
         }
         .card-header-glass h5 {
@@ -143,13 +164,13 @@
         }
 
         .hero-section {
-            background: linear-gradient(135deg, var(--cn-secondary) 0%, #023e58 100%);
+            background: linear-gradient(135deg, var(--cn-primary-dark) 0%, var(--cn-primary) 100%);
             color: white;
             padding: 5rem 0;
         }
         .footer {
-            background: #111111;
-            color: #aaa;
+            background: #0F172A;
+            color: #94a3b8;
             padding: 2.5rem 0;
             margin-top: auto;
         }
@@ -160,8 +181,8 @@
             position: absolute;
             top: -5px;
             right: -10px;
-            background: linear-gradient(135deg, var(--cn-primary), var(--cn-primary-dark));
-            color: white;
+            background: linear-gradient(135deg, var(--cn-accent), var(--cn-accent-dark));
+            color: #1a1a1a;
             border-radius: 50%;
             width: 20px;
             height: 20px;
@@ -185,34 +206,34 @@
             font-size: 1.1rem;
         }
         .category-pill {
-            background: rgba(255,255,255,0.6);
+            background: rgba(255,255,255,0.7);
             backdrop-filter: blur(8px);
-            border: 1px solid rgba(255,255,255,0.7);
+            border: 1px solid var(--cn-blue-border);
             padding: 0.5rem 1.2rem;
             border-radius: 50px;
             text-decoration: none;
-            color: #555;
+            color: #475569;
             font-weight: 600;
             font-size: 0.88rem;
             transition: all 0.25s ease;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            box-shadow: 0 2px 8px rgba(26,86,219,0.04);
         }
         .category-pill:hover {
-            background: rgba(232,93,4,0.08);
-            border-color: rgba(232,93,4,0.2);
+            background: var(--cn-blue-bg);
+            border-color: rgba(26,86,219,0.2);
             color: var(--cn-primary);
-            box-shadow: 0 4px 12px rgba(232,93,4,0.08);
+            box-shadow: 0 4px 12px rgba(26,86,219,0.08);
         }
         .category-pill.active {
-            background: linear-gradient(135deg, var(--cn-primary), var(--cn-primary-dark));
+            background: linear-gradient(135deg, var(--cn-primary-light), var(--cn-primary));
             border-color: transparent;
             color: white;
-            box-shadow: 0 4px 16px rgba(232,93,4,0.25);
+            box-shadow: 0 4px 16px rgba(26,86,219,0.25);
         }
         .menu-placeholder {
             width: 100%;
             height: 200px;
-            background: linear-gradient(135deg, var(--cn-accent) 0%, var(--cn-primary) 100%);
+            background: linear-gradient(135deg, var(--cn-primary-light) 0%, var(--cn-primary) 100%);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -221,11 +242,11 @@
         }
         /* --- Glass Breadcrumb --- */
         .breadcrumb {
-            background: rgba(255,255,255,0.45);
+            background: rgba(255,255,255,0.55);
             backdrop-filter: blur(8px);
             padding: 0.6rem 1.2rem;
             border-radius: 12px;
-            border: 1px solid rgba(255,255,255,0.5);
+            border: 1px solid var(--cn-blue-border);
             font-size: 0.85rem;
         }
         .breadcrumb-item a {
@@ -238,7 +259,7 @@
         }
         /* --- Glass Badge --- */
         .badge-glass {
-            background: rgba(232,93,4,0.1);
+            background: rgba(26,86,219,0.1);
             color: var(--cn-primary);
             font-weight: 600;
             font-size: 0.78rem;
@@ -248,16 +269,16 @@
         /* --- Form Inputs Glass --- */
         .form-control, .form-select {
             border-radius: 12px;
-            border: 1px solid rgba(0,0,0,0.08);
-            background: rgba(255,255,255,0.6);
+            border: 1px solid var(--cn-blue-border);
+            background: rgba(255,255,255,0.7);
             font-size: 0.9rem;
             padding: 0.6rem 1rem;
             transition: border-color 0.2s, box-shadow 0.2s;
         }
         .form-control:focus, .form-select:focus {
-            border-color: rgba(232,93,4,0.3);
-            box-shadow: 0 0 0 3px rgba(232,93,4,0.08);
-            background: rgba(255,255,255,0.85);
+            border-color: rgba(26,86,219,0.4);
+            box-shadow: 0 0 0 3px rgba(26,86,219,0.08);
+            background: rgba(255,255,255,0.92);
         }
         /* --- Glass Alert --- */
         .alert {
@@ -266,12 +287,12 @@
             backdrop-filter: blur(8px);
         }
         .alert-success {
-            background: rgba(45,106,79,0.1);
-            color: #2d6a4f;
+            background: rgba(5,150,105,0.1);
+            color: #059669;
         }
         .alert-danger {
-            background: rgba(220,47,2,0.1);
-            color: #dc2f02;
+            background: rgba(220,38,38,0.1);
+            color: #dc2626;
         }
         /* --- Page Title --- */
         .page-title {
@@ -285,10 +306,20 @@
         /* --- Dropdown Glass --- */
         .dropdown-menu {
             border-radius: 14px;
-            border: 1px solid rgba(255,255,255,0.5);
-            background: rgba(255,255,255,0.92);
+            border: 1px solid var(--cn-blue-border);
+            background: rgba(255,255,255,0.95);
             backdrop-filter: blur(16px);
-            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            box-shadow: 0 8px 32px rgba(26,86,219,0.1);
+        }
+        /* --- Mobile Responsive Enhancements --- */
+        @media (max-width: 991.98px) {
+            .navbar-brand { font-size: 1.2rem; }
+        }
+        @media (max-width: 767.98px) {
+            .container { padding-left: 1rem; padding-right: 1rem; }
+            .card, .glass-card { border-radius: 14px; }
+            .glass-table { border-radius: 14px; }
+            .page-title { font-size: 1.3rem; }
         }
     </style>
     @stack('styles')
@@ -336,7 +367,7 @@
                     @auth
                         @if(auth()->user()->role === 'customer')
                             <li class="nav-item me-2">
-                                <a class="nav-link d-flex align-items-center gap-1" href="{{ route('balance.index') }}" style="font-size:0.85rem;">
+                                <a class="nav-link d-flex align-items-center gap-1" href="{{ route('balance.index') }}" style="font-size:0.85rem;background:var(--cn-blue-bg);padding:0.35rem 0.8rem;border-radius:50px;border:1px solid var(--cn-blue-border);">
                                     <i class="bi bi-wallet2" style="color:var(--cn-primary);"></i>
                                     <span style="font-weight:700;color:var(--cn-primary);">Rp {{ number_format(auth()->user()->balance, 0, ',', '.') }}</span>
                                 </a>

@@ -551,6 +551,87 @@ class AdminController extends Controller
         return redirect()->route('admin.sellers')->with('success', 'Penjual berhasil dihapus.');
     }
 
+    // ─── Buyer/Pembeli Management ───
+    public function buyers()
+    {
+        $buyers = User::where('role', 'customer')->orderBy('name')->get();
+        return view('admin.buyers.index', compact('buyers'));
+    }
+
+    public function createBuyer()
+    {
+        return view('admin.buyers.form');
+    }
+
+    public function storeBuyer(Request $request)
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|unique:users,email',
+            'password' => 'required|string|min:6',
+            'phone' => 'nullable|string|max:20',
+            'address' => 'nullable|string|max:500',
+        ]);
+
+        User::create([
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+            'password' => Hash::make($validated['password']),
+            'phone' => $validated['phone'] ?? null,
+            'address' => $validated['address'] ?? null,
+            'role' => 'customer',
+        ]);
+
+        return redirect()->route('admin.buyers')->with('success', 'Pembeli berhasil ditambahkan.');
+    }
+
+    public function editBuyer(User $user)
+    {
+        if ($user->role !== 'customer') {
+            abort(404);
+        }
+        return view('admin.buyers.form', compact('user'));
+    }
+
+    public function updateBuyer(Request $request, User $user)
+    {
+        if ($user->role !== 'customer') {
+            abort(404);
+        }
+
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|unique:users,email,' . $user->id,
+            'password' => 'nullable|string|min:6',
+            'phone' => 'nullable|string|max:20',
+            'address' => 'nullable|string|max:500',
+        ]);
+
+        $data = [
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+            'phone' => $validated['phone'] ?? null,
+            'address' => $validated['address'] ?? null,
+        ];
+
+        if ($request->filled('password')) {
+            $data['password'] = Hash::make($validated['password']);
+        }
+
+        $user->update($data);
+
+        return redirect()->route('admin.buyers')->with('success', 'Pembeli berhasil diperbarui.');
+    }
+
+    public function deleteBuyer(User $user)
+    {
+        if ($user->role !== 'customer') {
+            abort(404);
+        }
+        $user->delete();
+        return redirect()->route('admin.buyers')->with('success', 'Pembeli berhasil dihapus.');
+    }
+
     // ─── Store Finance ───
     public function storeFinance(Store $store, Request $request)
     {

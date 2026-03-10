@@ -63,7 +63,7 @@
                 </div>
 
                 @if($order->notes)
-                    <div class="mt-3 p-3" style="background:#FFF8E1;border-radius:12px;">
+                    <div class="mt-3 p-3" style="background:#EFF6FF;border-radius:12px;">
                         <strong style="font-size:0.85rem;"><i class="bi bi-sticky me-1"></i> Catatan:</strong>
                         <p class="mb-0" style="font-size:0.88rem;">{{ $order->notes }}</p>
                     </div>
@@ -90,7 +90,7 @@
             @if($order->pickup_token && !in_array($order->status, ['completed', 'cancelled']))
                 <div class="mt-2 pt-2" style="border-top:1px solid #eee;">
                     <small style="color:#999;font-size:0.75rem;">Kode Pengambilan</small>
-                    <div style="background:linear-gradient(135deg,#FF8F00,#FF6F00);color:#fff;font-weight:900;font-size:1.4rem;letter-spacing:8px;padding:0.4rem 1rem;border-radius:12px;text-align:center;font-family:monospace;margin-top:4px;">{{ $order->pickup_token }}</div>
+                    <div style="background:linear-gradient(135deg,#2563EB,#1A56DB);color:#fff;font-weight:900;font-size:1.4rem;letter-spacing:8px;padding:0.4rem 1rem;border-radius:12px;text-align:center;font-family:monospace;margin-top:4px;">{{ $order->pickup_token }}</div>
                 </div>
             @endif
         </div>

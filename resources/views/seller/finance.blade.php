@@ -185,8 +185,8 @@
             <p style="font-size:0.82rem;color:#888;margin-bottom:1rem;">Saldo tersedia: <strong style="color:var(--cn-primary);">Rp {{ number_format(max(0, $availableBalance), 0, ',', '.') }}</strong></p>
 
             @if($availableBalance < 1000)
-                <div style="background:#FFF8E1;border:1px solid #FFECB3;border-radius:12px;padding:1rem;text-align:center;">
-                    <i class="bi bi-info-circle" style="color:#FF8F00;font-size:1.3rem;"></i>
+                <div style="background:#EFF6FF;border:1px solid #DBEAFE;border-radius:12px;padding:1rem;text-align:center;">
+                    <i class="bi bi-info-circle" style="color:#2563EB;font-size:1.3rem;"></i>
                     <p style="font-size:0.84rem;color:#666;margin:0.5rem 0 0;">
                         @if($grossRevenue == 0)
                             Belum ada pendapatan. Saldo akan terisi otomatis saat pesanan diselesaikan & dibayar.
@@ -209,7 +209,6 @@
                         <select name="method" id="withdrawMethod" class="form-select" required onchange="toggleMethodFields()">
                             <option value="cash">Cash (Ambil Langsung)</option>
                             <option value="transfer">Transfer Bank</option>
-                            <option value="qris">QRIS</option>
                         </select>
                     </div>
                     <div id="transferFields" style="display:none;">
@@ -224,12 +223,6 @@
                         <div class="mb-3">
                             <label class="form-label">Atas Nama</label>
                             <input type="text" name="account_name" class="form-control" placeholder="Nama pemilik rekening">
-                        </div>
-                    </div>
-                    <div id="qrisFields" style="display:none;">
-                        <div class="mb-3">
-                            <label class="form-label">Nama Akun QRIS</label>
-                            <input type="text" name="account_name" class="form-control" placeholder="Nama toko/merchant QRIS">
                         </div>
                     </div>
                     <div class="mb-3">
@@ -312,15 +305,12 @@
                     <td>
                         @if($wd->method === 'cash') <span class="badge bg-success">Cash</span>
                         @elseif($wd->method === 'transfer') <span class="badge bg-primary">Transfer</span>
-                        @else <span class="badge bg-info text-dark">QRIS</span>
                         @endif
                     </td>
                     <td style="font-size:0.82rem;">
                         @if($wd->method === 'transfer')
                             {{ $wd->bank_name }} — {{ $wd->account_number }}
                             <br><small class="text-muted">a.n. {{ $wd->account_name }}</small>
-                        @elseif($wd->method === 'qris')
-                            QRIS {{ $wd->account_name }}
                         @else
                             Cash pickup
                         @endif
@@ -349,7 +339,6 @@
 function toggleMethodFields() {
     const method = document.getElementById('withdrawMethod').value;
     document.getElementById('transferFields').style.display = method === 'transfer' ? 'block' : 'none';
-    document.getElementById('qrisFields').style.display = method === 'qris' ? 'block' : 'none';
 }
 </script>
 @endsection

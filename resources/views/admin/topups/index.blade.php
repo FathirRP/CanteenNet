@@ -47,7 +47,7 @@
     <div class="col-6 col-lg-3">
         <div class="admin-card p-3">
             <div class="d-flex align-items-center gap-3">
-                <div style="width:44px;height:44px;border-radius:12px;background:rgba(255,111,0,0.1);display:flex;align-items:center;justify-content:center;">
+                <div style="width:44px;height:44px;border-radius:12px;background:rgba(26,86,219,0.1);display:flex;align-items:center;justify-content:center;">
                     <i class="bi bi-wallet2" style="color:var(--cn-primary);font-size:1.1rem;"></i>
                 </div>
                 <div>
@@ -176,7 +176,7 @@
                                                 @csrf
                                                 @method('PATCH')
                                                 <div class="modal-body" style="padding:1.5rem;">
-                                                    <div class="mb-3 p-3" style="background:#FFF8E1;border-radius:12px;">
+                                                    <div class="mb-3 p-3" style="background:#EFF6FF;border-radius:12px;">
                                                         <div style="font-size:0.82rem;color:#888;">Pengguna</div>
                                                         <div style="font-weight:700;">{{ $topup->user->name }}</div>
                                                         <div style="font-size:0.82rem;color:#888;margin-top:0.3rem;">Jumlah</div>

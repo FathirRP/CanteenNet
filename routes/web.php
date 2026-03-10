@@ -17,6 +17,7 @@ Route::get('/', function () {
 })->name('home');
 
 Route::get('/menu', [MenuController::class, 'index'])->name('menu.index');
+Route::get('/menu/search', [MenuController::class, 'liveSearch'])->name('menu.liveSearch');
 Route::get('/menu/{menu}', [MenuController::class, 'show'])->name('menu.show');
 
 // ─── Canteen/Store Browsing ───
@@ -116,6 +117,14 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
     Route::get('/sellers/{user}/edit', [AdminController::class, 'editSeller'])->name('admin.sellers.edit');
     Route::put('/sellers/{user}', [AdminController::class, 'updateSeller'])->name('admin.sellers.update');
     Route::delete('/sellers/{user}', [AdminController::class, 'deleteSeller'])->name('admin.sellers.delete');
+
+    // Buyers / Pembeli
+    Route::get('/buyers', [AdminController::class, 'buyers'])->name('admin.buyers');
+    Route::get('/buyers/create', [AdminController::class, 'createBuyer'])->name('admin.buyers.create');
+    Route::post('/buyers', [AdminController::class, 'storeBuyer'])->name('admin.buyers.store');
+    Route::get('/buyers/{user}/edit', [AdminController::class, 'editBuyer'])->name('admin.buyers.edit');
+    Route::put('/buyers/{user}', [AdminController::class, 'updateBuyer'])->name('admin.buyers.update');
+    Route::delete('/buyers/{user}', [AdminController::class, 'deleteBuyer'])->name('admin.buyers.delete');
 
     // Store Finance / Setoran
     Route::get('/stores/{store}/finance', [AdminController::class, 'storeFinance'])->name('admin.stores.finance');

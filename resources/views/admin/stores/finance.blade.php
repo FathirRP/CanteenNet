@@ -26,7 +26,7 @@
     <div class="col-md-3">
         <div class="stat-card" style="padding:1.2rem 1.3rem;">
             <div class="d-flex align-items-center gap-3">
-                <div style="width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#FF6F00,#E65100);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.2rem;">
+                <div style="width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#1A56DB,#1E3A8A);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.2rem;">
                     <i class="bi bi-percent"></i>
                 </div>
                 <div>

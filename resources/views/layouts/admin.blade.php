@@ -11,19 +11,25 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <style>
-        /* ── 60/30/10 — White / Yellow / Orange ── */
+        /* ═══════════════════════════════════════════
+           60/30/10 — Pangeran Biru Admin Panel
+           60% White  : #FFFFFF, #F8FAFC, #F0F5FF
+           30% Blue   : #1A56DB, #2563EB, #3B82F6
+           10% Gold   : #FBBF24, #F59E0B
+        ═══════════════════════════════════════════ */
         :root {
-            --cn-primary: #FF6F00;
-            --cn-primary-dark: #E65100;
-            --cn-primary-light: #FF8F00;
-            --cn-accent: #FFC107;
-            --cn-yellow: #FFD54F;
-            --cn-yellow-light: #FFECB3;
-            --cn-yellow-bg: #FFF8E1;
-            --cn-light: #fafafa;
+            --cn-primary: #1A56DB;
+            --cn-primary-dark: #1E3A8A;
+            --cn-primary-light: #3B82F6;
+            --cn-accent: #FBBF24;
+            --cn-accent-dark: #F59E0B;
+            --cn-blue-bg: #EFF6FF;
+            --cn-blue-border: #DBEAFE;
+            --cn-blue-light: #BFDBFE;
+            --cn-light: #F0F5FF;
             --cn-white: #ffffff;
-            --sidebar-bg: #111111;
-            --sidebar-active: rgba(255,111,0,0.12);
+            --sidebar-bg: #0F172A;
+            --sidebar-active: rgba(26,86,219,0.15);
         }
         body {
             font-family: 'Poppins', 'Segoe UI', sans-serif;
@@ -41,8 +47,8 @@
             top: 0;
             left: 0;
             z-index: 1000;
-            transition: transform 0.3s;
-            box-shadow: 4px 0 30px rgba(0,0,0,0.12);
+            transition: transform 0.3s cubic-bezier(.4,0,.2,1);
+            box-shadow: 4px 0 30px rgba(15,23,42,0.15);
             display: flex;
             flex-direction: column;
         }
@@ -55,7 +61,7 @@
             letter-spacing: -0.5px;
         }
         .sidebar .brand i {
-            color: var(--cn-primary);
+            color: var(--cn-primary-light);
             font-size: 1.4rem;
         }
         .sidebar .brand small {
@@ -77,16 +83,41 @@
         .sidebar .nav-link:hover {
             background: rgba(255,255,255,0.04);
             color: rgba(255,255,255,0.9);
-            border-left-color: rgba(255,111,0,0.35);
+            border-left-color: rgba(59,130,246,0.5);
         }
         .sidebar .nav-link.active {
             background: var(--sidebar-active);
             color: #fff;
-            border-left-color: var(--cn-primary);
+            border-left-color: var(--cn-primary-light);
             font-weight: 600;
         }
-        .sidebar .nav-link.active i { color: var(--cn-primary); }
+        .sidebar .nav-link.active i { color: var(--cn-primary-light); }
         .sidebar .nav-link i { width: 22px; font-size: 1rem; text-align: center; }
+
+        /* ── Sidebar Dropdown ── */
+        .sidebar .nav-dropdown-toggle {
+            cursor: pointer;
+            user-select: none;
+        }
+        .sidebar .nav-dropdown-toggle .dropdown-arrow {
+            margin-left: auto;
+            font-size: 0.7rem;
+            transition: transform 0.25s;
+        }
+        .sidebar .nav-dropdown-toggle.open .dropdown-arrow {
+            transform: rotate(90deg);
+        }
+        .sidebar .nav-dropdown-menu {
+            display: none;
+            padding-left: 0;
+        }
+        .sidebar .nav-dropdown-menu.show {
+            display: block;
+        }
+        .sidebar .nav-dropdown-menu .nav-link {
+            padding-left: 3rem;
+            font-size: 0.83rem;
+        }
 
         /* ── Main Content ── */
         .main-content {
@@ -99,14 +130,14 @@
         /* ── Top Bar ── */
         .admin-topbar {
             background: var(--cn-white);
-            border: 1px solid #eee;
+            border: 1px solid var(--cn-blue-border);
             border-radius: 16px;
             padding: 0.9rem 1.5rem;
             margin-bottom: 1.5rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            box-shadow: 0 2px 12px rgba(26,86,219,0.04);
         }
         .admin-topbar h4 {
             font-weight: 800;
@@ -118,13 +149,13 @@
             display: flex;
             align-items: center;
             gap: 8px;
-            background: var(--cn-yellow-bg);
-            border: 1px solid var(--cn-yellow-light);
+            background: var(--cn-blue-bg);
+            border: 1px solid var(--cn-blue-border);
             padding: 6px 16px;
             border-radius: 50px;
             font-size: 0.82rem;
             font-weight: 600;
-            color: #555;
+            color: #475569;
         }
         .admin-topbar .user-badge i {
             color: var(--cn-primary);
@@ -134,23 +165,23 @@
         /* ── Glass / White Cards ── */
         .admin-card {
             background: var(--cn-white);
-            border: 1px solid #eee;
+            border: 1px solid var(--cn-blue-border);
             border-radius: 20px;
-            box-shadow: 0 2px 16px rgba(0,0,0,0.04);
+            box-shadow: 0 2px 16px rgba(26,86,219,0.04);
             transition: transform 0.2s, box-shadow 0.2s;
         }
         .admin-card:hover {
-            box-shadow: 0 6px 28px rgba(0,0,0,0.07);
+            box-shadow: 0 6px 28px rgba(26,86,219,0.07);
         }
 
         /* ── Stat Cards ── */
         .stat-card {
             background: var(--cn-white);
-            border: 1px solid #eee;
+            border: 1px solid var(--cn-blue-border);
             border-radius: 18px;
             position: relative;
             overflow: hidden;
-            box-shadow: 0 2px 16px rgba(0,0,0,0.04);
+            box-shadow: 0 2px 16px rgba(26,86,219,0.04);
             transition: transform 0.25s, box-shadow 0.25s;
         }
         .stat-card::before {
@@ -164,7 +195,7 @@
         }
         .stat-card:hover {
             transform: translateY(-3px);
-            box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+            box-shadow: 0 8px 32px rgba(26,86,219,0.08);
         }
         .stat-card .stat-icon {
             width: 48px; height: 48px;
@@ -175,36 +206,44 @@
             font-size: 1.3rem;
         }
 
+        /* ── Icon Colors ── */
+        .icon-orange { background: var(--cn-blue-bg); color: var(--cn-primary); }
+        .icon-yellow { background: #FFFBEB; color: #F59E0B; }
+        .icon-green  { background: #ECFDF5; color: #059669; }
+        .icon-blue   { background: #EFF6FF; color: #2563EB; }
+        .icon-purple { background: #F5F3FF; color: #7C3AED; }
+        .icon-red    { background: #FEF2F2; color: #DC2626; }
+
         /* ── Table Glass ── */
         .table-glass {
             background: var(--cn-white);
-            border: 1px solid #eee;
+            border: 1px solid var(--cn-blue-border);
             border-radius: 20px;
             overflow: hidden;
-            box-shadow: 0 2px 16px rgba(0,0,0,0.04);
+            box-shadow: 0 2px 16px rgba(26,86,219,0.04);
         }
         .table-glass .table { margin-bottom: 0; }
         .table-glass .table thead {
-            background: var(--cn-yellow-bg);
+            background: var(--cn-blue-bg);
         }
         .table-glass .table thead th {
             font-weight: 700;
             font-size: 0.78rem;
             text-transform: uppercase;
             letter-spacing: 0.5px;
-            color: #888;
-            border-bottom: 1px solid var(--cn-yellow-light);
+            color: #64748b;
+            border-bottom: 1px solid var(--cn-blue-border);
             padding: 0.85rem 1rem;
         }
         .table-glass .table tbody td {
             padding: 0.8rem 1rem;
             font-size: 0.88rem;
             color: #444;
-            border-bottom: 1px solid #f5f5f5;
+            border-bottom: 1px solid #f1f5f9;
             vertical-align: middle;
         }
         .table-glass .table tbody tr:hover {
-            background: var(--cn-yellow-bg);
+            background: var(--cn-blue-bg);
         }
         .table-glass .table tbody tr:last-child td {
             border-bottom: none;
@@ -222,7 +261,7 @@
         }
         .btn-primary:hover {
             transform: translateY(-1px);
-            box-shadow: 0 4px 18px rgba(255,111,0,0.3);
+            box-shadow: 0 4px 18px rgba(26,86,219,0.3);
             background: linear-gradient(135deg, var(--cn-primary), var(--cn-primary-dark));
         }
         .btn-outline-primary {
@@ -235,7 +274,7 @@
         .btn-outline-primary:hover {
             background: var(--cn-primary);
             border-color: var(--cn-primary);
-            box-shadow: 0 4px 12px rgba(255,111,0,0.2);
+            box-shadow: 0 4px 12px rgba(26,86,219,0.2);
         }
         .btn-outline-danger {
             border-radius: 10px;
@@ -263,12 +302,12 @@
             font-weight: 500;
         }
         .alert-success {
-            background: rgba(45,106,79,0.1);
-            color: #2d6a4f;
+            background: rgba(5,150,105,0.1);
+            color: #059669;
         }
         .alert-danger {
-            background: rgba(220,47,2,0.1);
-            color: #dc2f02;
+            background: rgba(220,38,38,0.1);
+            color: #dc2626;
         }
 
         /* ── Forms ── */
@@ -279,8 +318,8 @@
         }
         .admin-card .form-control,
         .admin-card .form-select {
-            background: #f8f8f8;
-            border: 1.5px solid #eee;
+            background: #f8fafc;
+            border: 1.5px solid var(--cn-blue-border);
             border-radius: 12px;
             padding: 0.7rem 1rem;
             font-size: 0.9rem;
@@ -289,8 +328,8 @@
         .admin-card .form-control:focus,
         .admin-card .form-select:focus {
             background: #fff;
-            border-color: var(--cn-yellow);
-            box-shadow: 0 0 0 3px rgba(255,193,7,0.12);
+            border-color: var(--cn-primary-light);
+            box-shadow: 0 0 0 3px rgba(26,86,219,0.08);
         }
         .admin-card .form-check-input:checked {
             background-color: var(--cn-primary);
@@ -299,8 +338,8 @@
 
         /* ── Card Header ── */
         .card-header-glass {
-            background: var(--cn-yellow-bg);
-            border-bottom: 1px solid var(--cn-yellow-light);
+            background: var(--cn-blue-bg);
+            border-bottom: 1px solid var(--cn-blue-border);
             padding: 1rem 1.5rem;
         }
         .card-header-glass h5 {
@@ -310,17 +349,41 @@
             margin: 0;
         }
 
+        /* ── Sidebar Overlay (Mobile) ── */
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15,23,42,0.5);
+            z-index: 999;
+            backdrop-filter: blur(4px);
+        }
+        .sidebar-overlay.show {
+            display: block;
+        }
+
         /* ── Responsive ── */
-        @media (max-width: 768px) {
+        @media (max-width: 991.98px) {
             .sidebar { transform: translateX(-100%); }
             .sidebar.show { transform: translateX(0); }
             .main-content { margin-left: 0; padding: 1rem; }
-            .admin-topbar { border-radius: 12px; }
+            .admin-topbar { border-radius: 12px; padding: 0.75rem 1rem; }
+            .admin-topbar .user-badge { padding: 4px 10px; font-size: 0.75rem; }
+            .stat-card { margin-bottom: 0.5rem; }
+        }
+        @media (max-width: 575.98px) {
+            .main-content { padding: 0.75rem; }
+            .admin-topbar h4 { font-size: 1rem; }
+            .table-glass { border-radius: 14px; }
+            .admin-card { border-radius: 16px; }
         }
     </style>
     @stack('styles')
 </head>
 <body>
+    {{-- Sidebar Overlay (Mobile) --}}
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="document.getElementById('sidebar').classList.remove('show');this.classList.remove('show');"></div>
+
     {{-- Sidebar --}}
     <aside class="sidebar" id="sidebar">
         <div class="brand">
@@ -340,9 +403,19 @@
             <a class="nav-link {{ request()->routeIs('admin.stores*') ? 'active' : '' }}" href="{{ route('admin.stores') }}">
                 <i class="bi bi-shop-window"></i> Toko/Kantin
             </a>
-            <a class="nav-link {{ request()->routeIs('admin.sellers*') ? 'active' : '' }}" href="{{ route('admin.sellers') }}">
-                <i class="bi bi-people"></i> Penjual
+            {{-- Kelola User Dropdown --}}
+            <a class="nav-link nav-dropdown-toggle {{ request()->routeIs('admin.buyers*') || request()->routeIs('admin.sellers*') ? 'active open' : '' }}" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('show');">
+                <i class="bi bi-people"></i> Kelola User
+                <i class="bi bi-chevron-right dropdown-arrow"></i>
             </a>
+            <div class="nav-dropdown-menu {{ request()->routeIs('admin.buyers*') || request()->routeIs('admin.sellers*') ? 'show' : '' }}">
+                <a class="nav-link {{ request()->routeIs('admin.buyers*') ? 'active' : '' }}" href="{{ route('admin.buyers') }}">
+                    <i class="bi bi-person"></i> Pembeli
+                </a>
+                <a class="nav-link {{ request()->routeIs('admin.sellers*') ? 'active' : '' }}" href="{{ route('admin.sellers') }}">
+                    <i class="bi bi-person-badge"></i> Penjual
+                </a>
+            </div>
             <a class="nav-link {{ request()->routeIs('admin.orders*') ? 'active' : '' }}" href="{{ route('admin.orders') }}">
                 <i class="bi bi-receipt"></i> Pesanan
             </a>
@@ -350,7 +423,7 @@
                 <i class="bi bi-wallet2"></i> Top-Up
                 @php $pendingTopups = \App\Models\TopupRequest::where('status','pending')->count(); @endphp
                 @if($pendingTopups > 0)
-                    <span class="badge ms-auto" style="background:var(--cn-primary);color:#fff;font-size:0.65rem;border-radius:50%;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;">{{ $pendingTopups }}</span>
+                    <span class="badge ms-auto" style="background:var(--cn-accent);color:#1a1a1a;font-size:0.65rem;border-radius:50%;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;">{{ $pendingTopups }}</span>
                 @endif
             </a>
             <a class="nav-link {{ request()->routeIs('admin.reports') ? 'active' : '' }}" href="{{ route('admin.reports') }}">
@@ -369,7 +442,7 @@
         {{-- Top Bar --}}
         <div class="admin-topbar">
             <div class="d-flex align-items-center gap-3">
-                <button class="btn btn-sm btn-outline-secondary d-md-none" onclick="document.getElementById('sidebar').classList.toggle('show')">
+                <button class="btn btn-sm btn-outline-secondary d-lg-none" onclick="document.getElementById('sidebar').classList.toggle('show');document.getElementById('sidebarOverlay').classList.toggle('show');">
                     <i class="bi bi-list"></i>
                 </button>
                 <h4>@yield('title', 'Dashboard')</h4>

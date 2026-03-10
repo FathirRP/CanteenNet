@@ -17,7 +17,7 @@
     .image-upload-zone:hover,
     .image-upload-zone.drag-over {
         border-color: var(--cn-primary);
-        background: #FFF8E1;
+        background: #EFF6FF;
     }
     .image-upload-zone .zone-icon {
         font-size: 2.5rem;

@@ -10,9 +10,18 @@
     </a>
 </div>
 
+{{-- Live Search --}}
+<div class="mb-3">
+    <div style="position:relative;max-width:400px;">
+        <i class="bi bi-search" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#aaa;font-size:0.9rem;"></i>
+        <input type="text" id="menuSearch" class="form-control" placeholder="Cari menu..." autocomplete="off"
+               style="padding-left:2.4rem;border-radius:12px;border:1.5px solid var(--cn-blue-border);background:#f8fafc;font-size:0.88rem;">
+    </div>
+</div>
+
 <div class="table-glass">
     <div class="table-responsive">
-        <table class="table">
+        <table class="table" id="menuTable">
             <thead>
                 <tr>
                     <th>#</th>
@@ -33,7 +42,7 @@
                                 @if($menu->image)
                                     <img src="{{ $menu->image_url }}" style="width:45px;height:45px;object-fit:cover;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.08);">
                                 @else
-                                    <div style="width:45px;height:45px;border-radius:10px;background:linear-gradient(135deg,#fcbf49,#e85d04);color:white;display:flex;align-items:center;justify-content:center;">
+                                    <div style="width:45px;height:45px;border-radius:10px;background:linear-gradient(135deg,#60A5FA,#1A56DB);color:white;display:flex;align-items:center;justify-content:center;">
                                         <i class="bi bi-cup-hot"></i>
                                     </div>
                                 @endif
@@ -86,4 +95,16 @@
         </table>
     </div>
 </div>
+
+@push('scripts')
+<script>
+document.getElementById('menuSearch').addEventListener('input', function() {
+    const keyword = this.value.toLowerCase();
+    document.querySelectorAll('#menuTable tbody tr').forEach(function(row) {
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(keyword) ? '' : 'none';
+    });
+});
+</script>
+@endpush
 @endsection

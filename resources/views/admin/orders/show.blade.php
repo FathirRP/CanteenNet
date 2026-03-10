@@ -84,7 +84,7 @@
             @if($order->pickup_token)
                 <div class="mt-2 pt-2" style="border-top:1px solid #eee;">
                     <small style="color:#999;font-size:0.75rem;">Kode Pengambilan</small>
-                    <div style="background:linear-gradient(135deg,#FF8F00,#FF6F00);color:#fff;font-weight:900;font-size:1.4rem;letter-spacing:8px;padding:0.4rem 1rem;border-radius:12px;text-align:center;font-family:monospace;margin-top:4px;">{{ $order->pickup_token }}</div>
+                    <div style="background:linear-gradient(135deg,#2563EB,#1A56DB);color:#fff;font-weight:900;font-size:1.4rem;letter-spacing:8px;padding:0.4rem 1rem;border-radius:12px;text-align:center;font-family:monospace;margin-top:4px;">{{ $order->pickup_token }}</div>
                 </div>
             @endif
         </div>

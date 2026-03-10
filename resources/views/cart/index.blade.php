@@ -28,7 +28,7 @@
                                                 @if($item['menu']->image)
                                                     <img src="{{ $item['menu']->image_url }}" style="width:60px;height:60px;object-fit:cover;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.08);">
                                                 @else
-                                                    <div style="width:60px;height:60px;border-radius:12px;background:linear-gradient(135deg,#fcbf49,#e85d04);color:white;font-size:1.2rem;display:flex;align-items:center;justify-content:center;">
+                                                    <div style="width:60px;height:60px;border-radius:12px;background:linear-gradient(135deg,#60A5FA,#1A56DB);color:white;font-size:1.2rem;display:flex;align-items:center;justify-content:center;">
                                                         <i class="bi bi-cup-hot"></i>
                                                     </div>
                                                 @endif

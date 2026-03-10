@@ -24,7 +24,7 @@
     .glow-1 {
         width: 550px; height: 550px;
         top: -12%; left: -8%;
-        background: radial-gradient(circle, rgba(255,193,7,0.16) 0%, transparent 70%);
+        background: radial-gradient(circle, rgba(26,86,219,0.16) 0%, transparent 70%);
     }
     .glow-2 {
         width: 450px; height: 450px;
@@ -44,7 +44,7 @@
         opacity: 0.2;
         pointer-events: none;
         font-size: 2rem;
-        color: #FFC107;
+        color: #60A5FA;
         animation: leafDrift 6s ease-in-out infinite;
     }
     .leaf-1 { top: 6%; right: 5%; animation-delay: 0s; font-size: 2.2rem; }
@@ -63,20 +63,55 @@
     }
     .hero-glass {
         background: #ffffff;
-        border: 1px solid #FFECB3;
+        border: 1px solid #DBEAFE;
         border-radius: 28px;
         padding: 2.5rem 2rem;
         position: relative;
-        overflow: hidden;
-        box-shadow: 0 8px 40px rgba(255,193,7,0.10), 0 2px 12px rgba(0,0,0,0.04);
+        overflow: visible;
+        box-shadow: 0 8px 40px rgba(26,86,219,0.10), 0 2px 12px rgba(0,0,0,0.04);
         text-align: center;
     }
+
+    /* ── Live Search Results ── */
+    #liveSearchResults .ls-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 0.65rem 1rem;
+        text-decoration: none;
+        color: #1a1a1a;
+        transition: background 0.15s;
+        border-bottom: 1px solid #f1f5f9;
+    }
+    #liveSearchResults .ls-item:last-child { border-bottom: none; }
+    #liveSearchResults .ls-item:hover { background: #EFF6FF; }
+    #liveSearchResults .ls-item img {
+        width: 42px; height: 42px;
+        border-radius: 10px;
+        object-fit: cover;
+        flex-shrink: 0;
+    }
+    #liveSearchResults .ls-item .ls-placeholder {
+        width: 42px; height: 42px;
+        border-radius: 10px;
+        background: linear-gradient(135deg,#93C5FD,#2563EB);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 1rem;
+        flex-shrink: 0;
+    }
+    #liveSearchResults .ls-info { flex: 1; text-align: left; }
+    #liveSearchResults .ls-info .ls-name { font-weight: 600; font-size: 0.88rem; }
+    #liveSearchResults .ls-info .ls-meta { font-size: 0.75rem; color: #999; }
+    #liveSearchResults .ls-price { font-weight: 700; font-size: 0.85rem; color: #1A56DB; white-space: nowrap; }
     .hero-glass::before {
         content: '';
         position: absolute;
         top: 0; left: 0; right: 0;
         height: 2px;
-        background: linear-gradient(90deg, transparent, #FFD54F, #FF8F00, #FFD54F, transparent);
+        background: linear-gradient(90deg, transparent, #93C5FD, #2563EB, #93C5FD, transparent);
     }
     .hero-glass::after {
         content: '';
@@ -91,13 +126,13 @@
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        background: #FFF8E1;
-        color: #FF6F00;
+        background: #EFF6FF;
+        color: #1A56DB;
         font-weight: 700;
         font-size: 0.78rem;
         padding: 6px 14px;
         border-radius: 50px;
-        border: 1px solid #FFECB3;
+        border: 1px solid #DBEAFE;
         letter-spacing: 0.03em;
         text-transform: uppercase;
         margin-bottom: 1rem;
@@ -112,7 +147,7 @@
         margin-bottom: 0.6rem;
     }
     .hero-title span {
-        background: linear-gradient(135deg, #FF6F00, #E65100);
+        background: linear-gradient(135deg, #1A56DB, #1E3A8A);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         background-clip: text;
@@ -127,8 +162,8 @@
 
     /* ── Search Box (Warm) ── */
     .search-warm {
-        background: #FFF8E1;
-        border: 1.5px solid #FFECB3;
+        background: #EFF6FF;
+        border: 1.5px solid #DBEAFE;
         border-radius: 50px;
         padding: 0.35rem 0.4rem 0.35rem 1.2rem;
         width: 100%;
@@ -139,8 +174,8 @@
         transition: all 0.3s;
     }
     .search-warm:focus-within {
-        border-color: #FFD54F;
-        box-shadow: 0 4px 20px rgba(255,193,7,0.18);
+        border-color: #93C5FD;
+        box-shadow: 0 4px 20px rgba(26,86,219,0.18);
     }
     .search-warm i.search-icon {
         color: #FFB300;
@@ -159,7 +194,7 @@
     }
     .search-warm input::placeholder { color: #bbb; }
     .search-warm .btn-search {
-        background: linear-gradient(135deg, #FF8F00, #FF6F00);
+        background: linear-gradient(135deg, #2563EB, #1A56DB);
         border: none;
         border-radius: 50px;
         color: #fff;
@@ -173,7 +208,7 @@
         gap: 5px;
     }
     .search-warm .btn-search:hover {
-        box-shadow: 0 6px 20px rgba(255,111,0,0.35);
+        box-shadow: 0 6px 20px rgba(26,86,219,0.35);
         transform: translateY(-1px);
     }
 
@@ -204,10 +239,10 @@
     }
     .categories-scroll {
         background: #ffffff;
-        border: 1px solid #FFECB3;
+        border: 1px solid #DBEAFE;
         border-radius: 50px;
         padding: 0.5rem 0.7rem;
-        box-shadow: 0 4px 20px rgba(255,193,7,0.08), 0 2px 8px rgba(0,0,0,0.03);
+        box-shadow: 0 4px 20px rgba(26,86,219,0.08), 0 2px 8px rgba(0,0,0,0.03);
         display: flex;
         gap: 0.4rem;
         overflow-x: auto;
@@ -231,15 +266,15 @@
         gap: 0.3rem;
     }
     .cat-chip:hover {
-        background: #FFF8E1;
-        color: #FF6F00;
-        border-color: #FFECB3;
+        background: #EFF6FF;
+        color: #1A56DB;
+        border-color: #DBEAFE;
     }
     .cat-chip.active {
-        background: linear-gradient(135deg, #FF8F00, #FF6F00);
+        background: linear-gradient(135deg, #2563EB, #1A56DB);
         color: #fff;
         border-color: transparent;
-        box-shadow: 0 4px 14px rgba(255,111,0,0.25);
+        box-shadow: 0 4px 14px rgba(26,86,219,0.25);
     }
     .cat-chip .cat-count {
         background: rgba(0,0,0,0.06);
@@ -273,7 +308,7 @@
     }
     .results-bar .view-toggle button {
         background: #fff;
-        border: 1px solid #FFECB3;
+        border: 1px solid #DBEAFE;
         border-radius: 10px;
         padding: 0.35rem 0.6rem;
         color: #bbb;
@@ -283,27 +318,27 @@
     }
     .results-bar .view-toggle button.active,
     .results-bar .view-toggle button:hover {
-        background: #FFF8E1;
-        color: #FF6F00;
-        border-color: #FFD54F;
+        background: #EFF6FF;
+        color: #1A56DB;
+        border-color: #93C5FD;
     }
 
     /* ── Menu Card (Warm Style) ── */
     .menu-card {
         background: #ffffff;
-        border: 1px solid #FFECB3;
+        border: 1px solid #DBEAFE;
         border-radius: 22px;
         overflow: hidden;
         transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
         height: 100%;
         display: flex;
         flex-direction: column;
-        box-shadow: 0 2px 8px rgba(255,193,7,0.06);
+        box-shadow: 0 2px 8px rgba(26,86,219,0.06);
     }
     .menu-card:hover {
-        border-color: #FFD54F;
+        border-color: #93C5FD;
         transform: translateY(-6px);
-        box-shadow: 0 16px 48px rgba(255,193,7,0.15);
+        box-shadow: 0 16px 48px rgba(26,86,219,0.15);
     }
     .menu-card .img-wrapper {
         position: relative;
@@ -334,20 +369,20 @@
         border-radius: 50px;
         font-weight: 800;
         font-size: 0.85rem;
-        color: #FF6F00;
+        color: #1A56DB;
         box-shadow: 0 2px 12px rgba(0,0,0,0.1);
         z-index: 2;
     }
     .menu-card .cat-float {
         position: absolute;
         top: 12px; left: 12px;
-        background: #FFF8E1;
-        border: 1px solid #FFECB3;
+        background: #EFF6FF;
+        border: 1px solid #DBEAFE;
         padding: 0.22rem 0.6rem;
         border-radius: 50px;
         font-weight: 600;
         font-size: 0.7rem;
-        color: #FF6F00;
+        color: #1A56DB;
         z-index: 2;
     }
     .menu-card .store-float {
@@ -418,7 +453,7 @@
         padding: 0.55rem;
         font-weight: 700;
         font-size: 0.8rem;
-        background: linear-gradient(135deg, #FF8F00, #FF6F00);
+        background: linear-gradient(135deg, #2563EB, #1A56DB);
         color: #fff;
         transition: all 0.3s;
         display: flex;
@@ -428,7 +463,7 @@
         cursor: pointer;
     }
     .menu-card .btn-add-cart:hover {
-        box-shadow: 0 6px 20px rgba(255,111,0,0.3);
+        box-shadow: 0 6px 20px rgba(26,86,219,0.3);
         transform: translateY(-2px);
     }
 
@@ -436,7 +471,7 @@
     .menu-card .img-placeholder {
         width: 100%;
         height: 200px;
-        background: linear-gradient(135deg, #FFD54F 0%, #FFC107 40%, #FF8F00 100%);
+        background: linear-gradient(135deg, #93C5FD 0%, #60A5FA 40%, #2563EB 100%);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -452,8 +487,8 @@
     .empty-state .empty-icon {
         width: 100px; height: 100px;
         border-radius: 50%;
-        background: #FFF8E1;
-        border: 1px solid #FFECB3;
+        background: #EFF6FF;
+        border: 1px solid #DBEAFE;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -477,7 +512,7 @@
     .pagination { gap: 0.3rem; }
     .page-link {
         border-radius: 50px !important;
-        border: 1px solid #FFECB3 !important;
+        border: 1px solid #DBEAFE !important;
         background: #fff !important;
         color: #888 !important;
         font-weight: 600;
@@ -486,15 +521,15 @@
         transition: all 0.2s;
     }
     .page-link:hover {
-        background: #FFF8E1 !important;
-        color: #FF6F00 !important;
-        border-color: #FFD54F !important;
+        background: #EFF6FF !important;
+        color: #1A56DB !important;
+        border-color: #93C5FD !important;
     }
     .page-item.active .page-link {
-        background: linear-gradient(135deg, #FF8F00, #FF6F00) !important;
+        background: linear-gradient(135deg, #2563EB, #1A56DB) !important;
         border-color: transparent !important;
         color: #fff !important;
-        box-shadow: 0 3px 12px rgba(255,111,0,0.25);
+        box-shadow: 0 3px 12px rgba(26,86,219,0.25);
     }
     .page-item.disabled .page-link { opacity: 0.35; }
 
@@ -547,16 +582,18 @@
                 <p class="hero-desc">
                     Pilih dari berbagai makanan & minuman lezat yang tersedia di kantin. Pesan langsung dari HP-mu!
                 </p>
-                <form action="{{ route('menu.index') }}" method="GET" class="search-warm">
+                <form action="{{ route('menu.index') }}" method="GET" class="search-warm" id="searchForm">
                     @if(request('category'))
                         <input type="hidden" name="category" value="{{ request('category') }}">
                     @endif
                     <i class="bi bi-search search-icon"></i>
-                    <input type="text" name="search" placeholder="Cari makanan, minuman..." value="{{ request('search') }}">
+                    <input type="text" name="search" id="liveSearchInput" placeholder="Cari makanan, minuman..." value="{{ request('search') }}" autocomplete="off">
                     <button type="submit" class="btn-search">
                         <i class="bi bi-search"></i> Cari
                     </button>
                 </form>
+                {{-- Live Search Dropdown --}}
+                <div id="liveSearchResults" style="display:none;position:absolute;left:50%;transform:translateX(-50%);width:100%;max-width:520px;margin-top:4px;background:#fff;border:1px solid #DBEAFE;border-radius:16px;box-shadow:0 8px 32px rgba(26,86,219,0.12);z-index:100;max-height:360px;overflow-y:auto;"></div>
                 <div class="stats-strip">
                     <div class="stat-item">
                         <i class="bi bi-grid-fill"></i>
@@ -671,11 +708,79 @@
                 </div>
                 <h5>Menu tidak ditemukan</h5>
                 <p>Coba ubah kata kunci pencarian atau pilih kategori lain</p>
-                <a href="{{ route('menu.index') }}" class="btn btn-primary mt-2" style="border-radius:50px;font-weight:700;padding:0.6rem 1.8rem;background:linear-gradient(135deg,#FF8F00,#FF6F00);border:none;">
+                <a href="{{ route('menu.index') }}" class="btn btn-primary mt-2" style="border-radius:50px;font-weight:700;padding:0.6rem 1.8rem;background:linear-gradient(135deg,#2563EB,#1A56DB);border:none;">
                     <i class="bi bi-arrow-counterclockwise me-1"></i> Lihat Semua Menu
                 </a>
             </div>
         @endif
     </div>
 </div>
+@push('scripts')
+<script>
+(function() {
+    const input = document.getElementById('liveSearchInput');
+    const dropdown = document.getElementById('liveSearchResults');
+    const searchUrl = @json(route('menu.liveSearch'));
+    let debounceTimer;
+
+    function formatPrice(price) {
+        return 'Rp ' + parseInt(price).toLocaleString('id-ID');
+    }
+
+    input.addEventListener('input', function() {
+        clearTimeout(debounceTimer);
+        const q = this.value.trim();
+        if (q.length === 0) {
+            dropdown.style.display = 'none';
+            dropdown.innerHTML = '';
+            return;
+        }
+        debounceTimer = setTimeout(function() {
+            const category = document.querySelector('#searchForm input[name="category"]');
+            let url = searchUrl + '?q=' + encodeURIComponent(q);
+            if (category) url += '&category=' + encodeURIComponent(category.value);
+
+            fetch(url)
+                .then(r => r.json())
+                .then(function(menus) {
+                    if (menus.length === 0) {
+                        dropdown.innerHTML = '<div style="padding:1.2rem;text-align:center;color:#aaa;font-size:0.85rem;"><i class="bi bi-emoji-frown me-1"></i>Tidak ditemukan</div>';
+                        dropdown.style.display = 'block';
+                        return;
+                    }
+                    let html = '';
+                    menus.forEach(function(m) {
+                        html += '<a href="' + m.url + '" class="ls-item">';
+                        if (m.image_url) {
+                            html += '<img src="' + m.image_url + '" alt="">';
+                        } else {
+                            html += '<div class="ls-placeholder"><i class="bi bi-cup-hot"></i></div>';
+                        }
+                        html += '<div class="ls-info">';
+                        html += '<div class="ls-name">' + m.name + '</div>';
+                        html += '<div class="ls-meta">' + m.category + ' &middot; ' + m.store + '</div>';
+                        html += '</div>';
+                        html += '<div class="ls-price">' + formatPrice(m.price) + '</div>';
+                        html += '</a>';
+                    });
+                    dropdown.innerHTML = html;
+                    dropdown.style.display = 'block';
+                });
+        }, 200);
+    });
+
+    document.addEventListener('click', function(e) {
+        if (!dropdown.contains(e.target) && e.target !== input) {
+            dropdown.style.display = 'none';
+        }
+    });
+
+    input.addEventListener('focus', function() {
+        if (dropdown.innerHTML && this.value.trim().length > 0) {
+            dropdown.style.display = 'block';
+        }
+    });
+})();
+</script>
+@endpush
 @endsection

@@ -109,13 +109,13 @@
                         {{-- URL Input --}}
                         <div id="inputUrl" style="display:none;">
                             <div class="paste-zone" id="pasteZone" tabindex="0">
-                                <i class="bi bi-clipboard-plus" style="font-size:2rem;color:#FF6F00;margin-bottom:0.5rem;"></i>
+                                <i class="bi bi-clipboard-plus" style="font-size:2rem;color:#1A56DB;margin-bottom:0.5rem;"></i>
                                 <div style="font-weight:700;font-size:0.88rem;color:#444;">Klik di sini lalu Ctrl+V</div>
                                 <small style="color:#999;font-size:0.75rem;">Paste gambar (Copy Image) atau link gambar (Copy Image Address)</small>
                                 <div id="pasteStatus" style="display:none;margin-top:0.5rem;"></div>
                             </div>
                             <div class="input-group mt-2">
-                                <span class="input-group-text" style="background:#FFF8E1;border-color:#FFECB3;color:#FF6F00;border-radius:12px 0 0 12px;">
+                                <span class="input-group-text" style="background:#EFF6FF;border-color:#DBEAFE;color:#1A56DB;border-radius:12px 0 0 12px;">
                                     <i class="bi bi-link-45deg"></i>
                                 </span>
                                 <input type="url" class="form-control @error('image_url') is-invalid @enderror"
@@ -183,7 +183,7 @@
 
     function showStatus(msg, type) {
         pasteStatus.style.display = '';
-        pasteStatus.innerHTML = `<span style="font-size:0.78rem;font-weight:600;color:${type === 'success' ? '#2E7D32' : type === 'error' ? '#D84315' : '#FF6F00'};">${msg}</span>`;
+        pasteStatus.innerHTML = `<span style="font-size:0.78rem;font-weight:600;color:${type === 'success' ? '#2E7D32' : type === 'error' ? '#D84315' : '#1A56DB'};">${msg}</span>`;
     }
 
     function showPreview(src) {
@@ -322,13 +322,13 @@
         color: #777;
     }
     .img-tab:hover {
-        background: #FFF8E1;
-        border-color: #FFECB3;
-        color: #FF6F00;
+        background: #EFF6FF;
+        border-color: #DBEAFE;
+        color: #1A56DB;
     }
     .img-tab.active {
-        background: #FF6F00;
-        border-color: #FF6F00;
+        background: #1A56DB;
+        border-color: #1A56DB;
         color: #fff;
     }
     .paste-zone {
@@ -342,12 +342,12 @@
         outline: none;
     }
     .paste-zone:hover, .paste-zone:focus {
-        border-color: #FFD54F;
-        background: #FFF8E1;
+        border-color: #93C5FD;
+        background: #EFF6FF;
     }
     .paste-zone:focus {
         box-shadow: 0 0 0 3px rgba(255, 193, 7, 0.15);
-        border-color: #FF6F00;
+        border-color: #1A56DB;
     }
     .paste-zone.uploading {
         opacity: 0.6;

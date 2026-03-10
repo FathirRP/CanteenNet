@@ -6,7 +6,7 @@
 <style>
     /* ── Dashboard 60/30/10 ── */
     .dash-greeting {
-        background: linear-gradient(135deg, #FF8F00, #FF6F00);
+        background: linear-gradient(135deg, #2563EB, #1A56DB);
         border-radius: 20px;
         padding: 2rem 2.2rem;
         color: #fff;
@@ -98,8 +98,8 @@
     }
 
     /* Icon color variants */
-    .icon-orange { background: #FFF3E0; color: #FF6F00; }
-    .icon-yellow { background: #FFF8E1; color: #F9A825; }
+    .icon-orange { background: #EFF6FF; color: #1A56DB; }
+    .icon-yellow { background: #EFF6FF; color: #FBBF24; }
     .icon-green  { background: #E8F5E9; color: #2E7D32; }
     .icon-blue   { background: #E3F2FD; color: #1565C0; }
     .icon-purple { background: #F3E5F5; color: #7B1FA2; }
@@ -128,7 +128,7 @@
         margin: 0;
     }
     .dash-table-header .btn-view-all {
-        background: linear-gradient(135deg, #FF8F00, #FF6F00);
+        background: linear-gradient(135deg, #2563EB, #1A56DB);
         color: #fff;
         border: none;
         border-radius: 50px;
@@ -140,7 +140,7 @@
     }
     .dash-table-header .btn-view-all:hover {
         transform: translateY(-1px);
-        box-shadow: 0 4px 14px rgba(255,111,0,0.3);
+        box-shadow: 0 4px 14px rgba(26,86,219,0.3);
         color: #fff;
     }
     .dash-table .table { margin-bottom: 0; }
@@ -256,7 +256,7 @@
                     <div class="stat-value">{{ number_format($stats['total_orders']) }}</div>
                 </div>
             </div>
-            <div class="stat-stripe" style="background: linear-gradient(90deg, #FF6F00, #FF8F00);"></div>
+            <div class="stat-stripe" style="background: linear-gradient(90deg, #1A56DB, #2563EB);"></div>
         </div>
     </div>
     <div class="col-sm-6 col-lg-4">
@@ -270,7 +270,7 @@
                     <div class="stat-value">{{ number_format($stats['pending_orders']) }}</div>
                 </div>
             </div>
-            <div class="stat-stripe" style="background: linear-gradient(90deg, #FFC107, #FFD54F);"></div>
+            <div class="stat-stripe" style="background: linear-gradient(90deg, #60A5FA, #93C5FD);"></div>
         </div>
     </div>
     <div class="col-sm-6 col-lg-4">
@@ -310,7 +310,7 @@
     </div>
     <div class="col-6 col-md-3">
         <a href="{{ route('seller.products.create') }}" class="quick-action-card">
-            <div class="action-icon" style="background: #FFF3E0; color: #FF6F00;"><i class="bi bi-plus-circle"></i></div>
+            <div class="action-icon" style="background: #EFF6FF; color: #1A56DB;"><i class="bi bi-plus-circle"></i></div>
             <div class="action-label">Tambah Produk</div>
         </a>
     </div>
@@ -365,9 +365,9 @@
                             <td style="font-weight: 700; color: #1a1a1a;">Rp {{ number_format($order->total_amount, 0, ',', '.') }}</td>
                             <td>
                                 @switch($order->status)
-                                    @case('pending') <span class="badge-status" style="background: #FFF8E1; color: #F9A825;">Menunggu</span> @break
+                                    @case('pending') <span class="badge-status" style="background: #EFF6FF; color: #FBBF24;">Menunggu</span> @break
                                     @case('confirmed') <span class="badge-status" style="background: #E3F2FD; color: #1565C0;">Dikonfirmasi</span> @break
-                                    @case('preparing') <span class="badge-status" style="background: #FFF3E0; color: #FF6F00;">Diproses</span> @break
+                                    @case('preparing') <span class="badge-status" style="background: #EFF6FF; color: #1A56DB;">Diproses</span> @break
                                     @case('ready') <span class="badge-status" style="background: #E8F5E9; color: #2E7D32;">Siap</span> @break
                                     @case('completed') <span class="badge-status" style="background: #F5F5F5; color: #555;">Selesai</span> @break
                                     @case('cancelled') <span class="badge-status" style="background: #FBE9E7; color: #D84315;">Batal</span> @break
@@ -377,7 +377,7 @@
                                 @if($order->payment_status === 'paid')
                                     <span class="badge-status" style="background: #E8F5E9; color: #2E7D32;">Lunas</span>
                                 @else
-                                    <span class="badge-status" style="background: #FFF8E1; color: #F9A825;">Belum</span>
+                                    <span class="badge-status" style="background: #EFF6FF; color: #FBBF24;">Belum</span>
                                 @endif
                             </td>
                             <td style="color: #aaa; font-size: 0.8rem;">{{ $order->created_at->diffForHumans() }}</td>

@@ -37,7 +37,7 @@
                         <tbody>
                             @foreach($grouped as $storeId => $items)
                                 @php $storeName = $items->first()->menu->store->name ?? 'Toko'; @endphp
-                                <tr style="background:rgba(255,193,7,0.08);">
+                                <tr style="background:rgba(26,86,219,0.08);">
                                     <td colspan="5" style="font-weight:700;font-size:0.88rem;"><i class="bi bi-shop me-1" style="color:var(--cn-primary);"></i>{{ $storeName }}</td>
                                 </tr>
                                 @foreach($items as $item)
@@ -47,7 +47,7 @@
                                             @if($item->menu && $item->menu->image)
                                                 <img src="{{ $item->menu->image_url }}" style="width:45px;height:45px;object-fit:cover;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.08);">
                                             @else
-                                                <div style="width:45px;height:45px;border-radius:10px;background:linear-gradient(135deg,#fcbf49,#e85d04);color:white;display:flex;align-items:center;justify-content:center;">
+                                                <div style="width:45px;height:45px;border-radius:10px;background:linear-gradient(135deg,#60A5FA,#1A56DB);color:white;display:flex;align-items:center;justify-content:center;">
                                                     <i class="bi bi-cup-hot"></i>
                                                 </div>
                                             @endif
@@ -146,7 +146,7 @@
                     <div class="mb-3">
                         <small style="color:#999;font-size:0.78rem;">Kode Pengambilan</small>
                         <div class="mt-1 d-flex align-items-center gap-2">
-                            <div style="background:linear-gradient(135deg,#FF8F00,#FF6F00);color:#fff;font-weight:900;font-size:1.5rem;letter-spacing:8px;padding:0.5rem 1.2rem;border-radius:14px;text-align:center;font-family:monospace;">{{ $order->pickup_token }}</div>
+                            <div style="background:linear-gradient(135deg,#2563EB,#1A56DB);color:#fff;font-weight:900;font-size:1.5rem;letter-spacing:8px;padding:0.5rem 1.2rem;border-radius:14px;text-align:center;font-family:monospace;">{{ $order->pickup_token }}</div>
                         </div>
                         <small style="color:#aaa;font-size:0.72rem;margin-top:4px;display:block;">Tunjukkan kode ini saat mengambil pesanan</small>
                     </div>

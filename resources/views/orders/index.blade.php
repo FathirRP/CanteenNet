@@ -29,7 +29,7 @@
                                 <td style="font-weight:700;color:#1a1a1a;">Rp {{ number_format($order->total_amount, 0, ',', '.') }}</td>
                                 <td>
                                     @if($order->pickup_token && !in_array($order->status, ['completed', 'cancelled']))
-                                        <span style="font-family:monospace;font-weight:900;font-size:0.9rem;background:linear-gradient(135deg,#FF8F00,#FF6F00);color:#fff;padding:2px 8px;border-radius:8px;letter-spacing:3px;">{{ $order->pickup_token }}</span>
+                                        <span style="font-family:monospace;font-weight:900;font-size:0.9rem;background:linear-gradient(135deg,#2563EB,#1A56DB);color:#fff;padding:2px 8px;border-radius:8px;letter-spacing:3px;">{{ $order->pickup_token }}</span>
                                     @else
                                         <span style="color:#ccc;font-size:0.8rem;">—</span>
                                     @endif

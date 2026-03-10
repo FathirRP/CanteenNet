@@ -39,7 +39,7 @@
                                                 @if($item['menu']->image)
                                                     <img src="{{ $item['menu']->image_url }}" style="width:45px;height:45px;object-fit:cover;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.08);">
                                                 @else
-                                                    <div style="width:45px;height:45px;border-radius:10px;background:linear-gradient(135deg,#FFD54F,#FF6F00);color:white;display:flex;align-items:center;justify-content:center;">
+                                                    <div style="width:45px;height:45px;border-radius:10px;background:linear-gradient(135deg,#93C5FD,#1A56DB);color:white;display:flex;align-items:center;justify-content:center;">
                                                         <i class="bi bi-cup-hot"></i>
                                                     </div>
                                                 @endif
@@ -67,9 +67,9 @@
                                 @endforeach
                             </tbody>
                             <tfoot>
-                                <tr style="background:#FFF8E1;">
+                                <tr style="background:#EFF6FF;">
                                     <td colspan="2" class="text-end" style="font-weight:800;font-size:1.05rem;">Total</td>
-                                    <td class="text-end" style="font-weight:800;font-size:1.05rem;color:#FF6F00;"><span id="checkout-total">Rp {{ number_format($total, 0, ',', '.') }}</span></td>
+                                    <td class="text-end" style="font-weight:800;font-size:1.05rem;color:#1A56DB;"><span id="checkout-total">Rp {{ number_format($total, 0, ',', '.') }}</span></td>
                                 </tr>
                             </tfoot>
                         </table>
@@ -79,15 +79,15 @@
                 {{-- Pre-Order Section --}}
                 <div class="glass-card mt-4 p-4">
                     <h5 style="font-weight:800;color:#1a1a1a;margin-bottom:0.3rem;">
-                        <i class="bi bi-clock-fill me-2" style="color:#FF6F00;"></i>Pre-Order
+                        <i class="bi bi-clock-fill me-2" style="color:#1A56DB;"></i>Pre-Order
                     </h5>
                     <p style="color:#999;font-size:0.82rem;margin-bottom:1.2rem;">Pesan dari kelas dan tentukan waktu pengambilan pesananmu.</p>
 
                     <div class="row g-3">
                         <div class="col-md-6">
-                            <label class="form-label" style="font-weight:600;font-size:0.88rem;">Kelas <span style="color:#FF6F00;">*</span></label>
+                            <label class="form-label" style="font-weight:600;font-size:0.88rem;">Kelas <span style="color:#1A56DB;">*</span></label>
                             <div class="input-group">
-                                <span class="input-group-text" style="background:#FFF8E1;border-color:#FFECB3;color:#FF6F00;border-radius:12px 0 0 12px;">
+                                <span class="input-group-text" style="background:#EFF6FF;border-color:#DBEAFE;color:#1A56DB;border-radius:12px 0 0 12px;">
                                     <i class="bi bi-building"></i>
                                 </span>
                                 <input type="text" class="form-control @error('class_name') is-invalid @enderror"
@@ -100,7 +100,7 @@
                             @enderror
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label" style="font-weight:600;font-size:0.88rem;">Waktu Pengambilan <span style="color:#FF6F00;">*</span></label>
+                            <label class="form-label" style="font-weight:600;font-size:0.88rem;">Waktu Pengambilan <span style="color:#1A56DB;">*</span></label>
                             <div class="d-flex gap-2">
                                 <label class="pickup-option flex-fill {{ old('pickup_time') == 'istirahat_1' ? 'active' : '' }}">
                                     <input type="radio" name="pickup_time" value="istirahat_1" {{ old('pickup_time') == 'istirahat_1' ? 'checked' : '' }} required class="d-none">
@@ -133,23 +133,23 @@
                     <h5 style="font-weight:800;color:#1a1a1a;margin-bottom:1rem;">Detail Pembayaran</h5>
 
                     {{-- Saldo Balance Display --}}
-                    <div style="background:linear-gradient(135deg,#FF8F00,#FF6F00);border-radius:16px;padding:1rem 1.2rem;margin-bottom:1rem;color:#fff;position:relative;overflow:hidden;">
+                    <div style="background:linear-gradient(135deg,#2563EB,#1A56DB);border-radius:16px;padding:1rem 1.2rem;margin-bottom:1rem;color:#fff;position:relative;overflow:hidden;">
                         <div style="position:absolute;top:-20px;right:-20px;width:80px;height:80px;background:rgba(255,255,255,0.1);border-radius:50%;"></div>
                         <div style="font-size:0.75rem;opacity:0.8;font-weight:500;">Saldo Virtual</div>
                         <div style="font-size:1.4rem;font-weight:800;letter-spacing:-0.5px;">Rp {{ number_format($userBalance, 0, ',', '.') }}</div>
-                        <a href="{{ route('balance.index') }}" style="color:#FFD54F;font-size:0.75rem;font-weight:600;text-decoration:none;">
+                        <a href="{{ route('balance.index') }}" style="color:#93C5FD;font-size:0.75rem;font-weight:600;text-decoration:none;">
                             <i class="bi bi-plus-circle me-1"></i>Top Up
                         </a>
                     </div>
 
                     {{-- Payment Method --}}
                     <div class="mb-3">
-                        <label class="form-label" style="font-weight:600;font-size:0.88rem;">Metode Pembayaran <span style="color:#FF6F00;">*</span></label>
+                        <label class="form-label" style="font-weight:600;font-size:0.88rem;">Metode Pembayaran <span style="color:#1A56DB;">*</span></label>
                         <div class="payment-methods">
                             <label class="payment-option {{ old('payment_method') == 'saldo' ? 'active' : '' }}">
                                 <input type="radio" name="payment_method" value="saldo" {{ old('payment_method') == 'saldo' ? 'checked' : '' }} required class="d-none">
                                 <div class="payment-card d-flex align-items-center gap-3 p-3">
-                                    <div style="width:40px;height:40px;border-radius:12px;background:#FFF8E1;display:flex;align-items:center;justify-content:center;color:#FF6F00;font-size:1.1rem;">
+                                    <div style="width:40px;height:40px;border-radius:12px;background:#EFF6FF;display:flex;align-items:center;justify-content:center;color:#1A56DB;font-size:1.1rem;">
                                         <i class="bi bi-wallet2"></i>
                                     </div>
                                     <div>
@@ -192,7 +192,7 @@
 
                     <div class="d-flex justify-content-between mb-3">
                         <span style="font-weight:800;font-size:1.1rem;">Total Bayar</span>
-                        <span style="font-weight:800;font-size:1.1rem;color:#FF6F00;" id="sidebar-total">Rp {{ number_format($total, 0, ',', '.') }}</span>
+                        <span style="font-weight:800;font-size:1.1rem;color:#1A56DB;" id="sidebar-total">Rp {{ number_format($total, 0, ',', '.') }}</span>
                     </div>
 
                     <button type="submit" class="btn btn-primary w-100" style="border-radius:14px;font-weight:700;padding:0.7rem;">
@@ -219,16 +219,16 @@
         color: #888;
     }
     .pickup-option .pickup-card:hover {
-        border-color: #FFECB3;
-        background: #FFF8E1;
-        color: #FF6F00;
+        border-color: #DBEAFE;
+        background: #EFF6FF;
+        color: #1A56DB;
     }
     .pickup-option.active .pickup-card,
     .pickup-option input:checked ~ .pickup-card {
-        border-color: #FF6F00;
-        background: #FFF8E1;
-        color: #FF6F00;
-        box-shadow: 0 4px 16px rgba(255,111,0,0.12);
+        border-color: #1A56DB;
+        background: #EFF6FF;
+        color: #1A56DB;
+        box-shadow: 0 4px 16px rgba(26,86,219,0.12);
     }
 
     /* Quantity buttons */
@@ -248,9 +248,9 @@
         padding: 0;
     }
     .qty-btn:hover {
-        border-color: #FF6F00;
-        background: #FFF8E1;
-        color: #FF6F00;
+        border-color: #1A56DB;
+        background: #EFF6FF;
+        color: #1A56DB;
     }
     .qty-btn:active {
         transform: scale(0.9);
@@ -276,14 +276,14 @@
         transition: all 0.25s;
     }
     .payment-option .payment-card:hover {
-        border-color: #FFECB3;
-        background: #FFF8E1;
+        border-color: #DBEAFE;
+        background: #EFF6FF;
     }
     .payment-option.active .payment-card,
     .payment-option input:checked ~ .payment-card {
-        border-color: #FF6F00;
-        background: #FFF8E1;
-        box-shadow: 0 4px 16px rgba(255,111,0,0.12);
+        border-color: #1A56DB;
+        background: #EFF6FF;
+        box-shadow: 0 4px 16px rgba(26,86,219,0.12);
     }
 </style>
 @endpush

@@ -155,7 +155,7 @@
     .store-avatar-placeholder {
         width: 120px; height: 120px;
         border-radius: 20px;
-        background: linear-gradient(135deg,#FFC107,#FF6F00);
+        background: linear-gradient(135deg,#60A5FA,#1A56DB);
         display: flex; align-items: center; justify-content: center;
         color: #fff; font-size: 2.5rem; flex-shrink: 0;
     }
@@ -261,7 +261,7 @@
                         @if($menu->image)
                             <img src="{{ $menu->image_url }}" alt="{{ $menu->name }}">
                         @else
-                            <div style="width:100%;height:100%;background:linear-gradient(135deg,#FFC107,#FF6F00);display:flex;align-items:center;justify-content:center;color:#fff;font-size:2rem;">
+                            <div style="width:100%;height:100%;background:linear-gradient(135deg,#60A5FA,#1A56DB);display:flex;align-items:center;justify-content:center;color:#fff;font-size:2rem;">
                                 <i class="bi bi-cup-hot"></i>
                             </div>
                         @endif

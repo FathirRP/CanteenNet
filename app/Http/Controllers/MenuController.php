@@ -42,4 +42,38 @@ class MenuController extends Controller
 
         return view('menu.show', compact('menu', 'related'));
     }
+
+    public function liveSearch(Request $request)
+    {
+        $query = Menu::with(['category', 'store'])->where('is_available', true);
+
+        if ($request->filled('category')) {
+            $query->whereHas('category', function ($q) use ($request) {
+                $q->where('slug', $request->category);
+            });
+        }
+
+        if ($request->filled('q')) {
+            $query->where(function ($q) use ($request) {
+                $q->where('name', 'like', '%' . $request->q . '%')
+                  ->orWhere('description', 'like', '%' . $request->q . '%');
+            });
+        }
+
+        $menus = $query->orderBy('name')->limit(20)->get();
+
+        return response()->json($menus->map(function ($menu) {
+            return [
+                'id' => $menu->id,
+                'name' => $menu->name,
+                'description' => $menu->description,
+                'price' => $menu->price,
+                'image_url' => $menu->image ? $menu->image_url : null,
+                'is_available' => $menu->is_available,
+                'category' => $menu->category->name ?? '-',
+                'store' => $menu->store->name ?? '-',
+                'url' => route('menu.show', $menu),
+            ];
+        }));
+    }
 }

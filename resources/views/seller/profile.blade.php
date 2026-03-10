@@ -17,7 +17,7 @@
     .image-upload-zone:hover,
     .image-upload-zone.drag-over {
         border-color: var(--cn-primary);
-        background: #FFF8E1;
+        background: #EFF6FF;
     }
     .image-upload-zone .zone-icon {
         font-size: 2.5rem;
@@ -145,7 +145,7 @@
             @if($store->image)
                 <img src="{{ $store->image_url }}" alt="{{ $store->name }}" style="width:140px;height:140px;object-fit:cover;border-radius:20px;margin-bottom:1rem;">
             @else
-                <div style="width:140px;height:140px;background:linear-gradient(135deg,#FFC107,#FF6F00);border-radius:20px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:3rem;margin:0 auto 1rem;">
+                <div style="width:140px;height:140px;background:linear-gradient(135deg,#60A5FA,#1A56DB);border-radius:20px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:3rem;margin:0 auto 1rem;">
                     <i class="bi bi-shop"></i>
                 </div>
             @endif
