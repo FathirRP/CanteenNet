@@ -219,12 +219,11 @@
                 <i class="bi bi-receipt"></i> Pesanan
                 @php
                     $storeMenuIds = \App\Models\Menu::where('store_id', auth()->user()->store_id)->pluck('id');
-                    $pendingOrders = \App\Models\Order::where('status', 'pending')
-                        ->whereHas('items', fn($q) => $q->whereIn('menu_id', $storeMenuIds))->count();
+                    $pendingOrders = \App\Models\Order::whereNotIn('status', ['completed', 'cancelled'])
+                        ->whereHas('items', fn($q) => $q->whereIn('menu_id', $storeMenuIds)->whereNotIn('status', ['completed', 'cancelled']))
+                        ->count();
                 @endphp
-                @if($pendingOrders > 0)
-                    <span class="badge ms-auto" style="background:var(--cn-accent);color:#1a1a1a;font-size:0.65rem;border-radius:50%;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;">{{ $pendingOrders }}</span>
-                @endif
+                <span class="badge ms-auto" id="sidebarPendingBadge" style="background:var(--cn-accent);color:#1a1a1a;font-size:0.65rem;border-radius:50%;width:20px;height:20px;align-items:center;justify-content:center;{{ $pendingOrders > 0 ? 'display:inline-flex;' : 'display:none;' }}">{{ $pendingOrders }}</span>
             </a>
             <a class="nav-link {{ request()->routeIs('seller.reports') ? 'active' : '' }}" href="{{ route('seller.reports') }}">
                 <i class="bi bi-bar-chart"></i> Laporan Penjualan

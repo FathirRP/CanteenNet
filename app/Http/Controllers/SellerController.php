@@ -204,6 +204,9 @@ class SellerController extends Controller
 
         $hasStoreItems = $order->items()->whereIn('menu_id', $storeMenuIds)->exists();
         if (!$hasStoreItems) {
+            if ($request->expectsJson()) {
+                return response()->json(['success' => false, 'message' => 'Akses ditolak.'], 403);
+            }
             abort(403);
         }
 
@@ -220,7 +223,43 @@ class SellerController extends Controller
         // Sync overall order status from all items
         $order->syncStatusFromItems();
 
+        if ($request->expectsJson()) {
+            $newStatus = $this->getStoreItemStatus($order->fresh(['items.menu']), $storeMenuIds);
+            $labels = ['pending'=>'Menunggu','confirmed'=>'Dikonfirmasi','preparing'=>'Diproses','ready'=>'Siap','completed'=>'Selesai','cancelled'=>'Dibatalkan'];
+            $colors = ['pending'=>'warning','confirmed'=>'info','preparing'=>'primary','ready'=>'success','completed'=>'success','cancelled'=>'danger'];
+            return response()->json([
+                'success' => true,
+                'status' => $newStatus,
+                'label' => $labels[$newStatus] ?? $newStatus,
+                'color' => $colors[$newStatus] ?? 'secondary',
+            ]);
+        }
+
         return redirect()->back()->with('success', 'Status item toko Anda berhasil diperbarui.');
+    }
+
+    public function updatePaymentStatus(Request $request, Order $order)
+    {
+        $store = auth()->user()->store;
+        $storeMenuIds = Menu::where('store_id', $store->id)->pluck('id');
+
+        $hasStoreItems = $order->items()->whereIn('menu_id', $storeMenuIds)->exists();
+        if (!$hasStoreItems) {
+            return response()->json(['success' => false, 'message' => 'Akses ditolak.'], 403);
+        }
+
+        $request->validate([
+            'payment_status' => 'required|in:paid,unpaid',
+        ]);
+
+        $order->update(['payment_status' => $request->payment_status]);
+
+        return response()->json([
+            'success' => true,
+            'payment_status' => $order->payment_status,
+            'label' => $order->payment_status === 'paid' ? 'Lunas' : 'Belum',
+            'color' => $order->payment_status === 'paid' ? 'success' : 'warning',
+        ]);
     }
 
     /**
@@ -234,6 +273,98 @@ class SellerController extends Controller
         $active = $items->where('status', '!=', 'cancelled');
         if ($active->isEmpty()) return 'cancelled';
         return $active->sortBy(fn($i) => $priority[$i->status] ?? 0)->first()->status;
+    }
+
+    // ─── Pickup Verification ───
+    public function pickupLookup(Request $request)
+    {
+        $request->validate([
+            'pickup_token' => 'required|string|size:4',
+        ]);
+
+        $store = auth()->user()->store;
+        $storeMenuIds = Menu::where('store_id', $store->id)->pluck('id');
+
+        $order = Order::where('pickup_token', $request->pickup_token)
+            ->whereNotIn('status', ['cancelled'])
+            ->whereHas('items', fn($q) => $q->whereIn('menu_id', $storeMenuIds))
+            ->with(['user', 'items.menu'])
+            ->first();
+
+        if (!$order) {
+            return response()->json(['found' => false, 'message' => 'Pesanan tidak ditemukan dengan kode tersebut.']);
+        }
+
+        // Get only this store's items
+        $storeItems = $order->items->filter(fn($i) => in_array($i->menu_id, $storeMenuIds->toArray()));
+        $storeStatus = $this->getStoreItemStatus($order, $storeMenuIds);
+
+        $statusLabels = ['pending' => 'Menunggu', 'confirmed' => 'Dikonfirmasi', 'preparing' => 'Diproses', 'ready' => 'Siap Diambil', 'completed' => 'Selesai', 'cancelled' => 'Dibatalkan'];
+
+        return response()->json([
+            'found' => true,
+            'order' => [
+                'id' => $order->id,
+                'order_number' => $order->order_number,
+                'customer_name' => $order->user->name,
+                'class_name' => $order->class_name,
+                'pickup_time' => $order->pickup_time,
+                'payment_status' => $order->payment_status,
+                'store_status' => $storeStatus,
+                'store_status_label' => $statusLabels[$storeStatus] ?? $storeStatus,
+                'already_picked_up' => $storeStatus === 'completed',
+            ],
+            'items' => $storeItems->map(fn($item) => [
+                'name' => $item->menu->name ?? 'Menu dihapus',
+                'image_url' => $item->menu && $item->menu->image ? $item->menu->image_url : null,
+                'quantity' => $item->quantity,
+                'price' => $item->price,
+                'subtotal' => $item->subtotal,
+                'status' => $item->status,
+                'status_label' => $statusLabels[$item->status] ?? $item->status,
+            ])->values(),
+            'store_subtotal' => $storeItems->sum('subtotal'),
+        ]);
+    }
+
+    public function pickupConfirm(Request $request, Order $order)
+    {
+        $request->validate([
+            'pickup_token' => 'required|string|size:4',
+        ]);
+
+        if ($order->pickup_token !== $request->pickup_token) {
+            return response()->json(['success' => false, 'message' => 'Kode pengambilan tidak cocok.'], 422);
+        }
+
+        $store = auth()->user()->store;
+        $storeMenuIds = Menu::where('store_id', $store->id)->pluck('id');
+
+        $hasStoreItems = $order->items()->whereIn('menu_id', $storeMenuIds)->exists();
+        if (!$hasStoreItems) {
+            return response()->json(['success' => false, 'message' => 'Pesanan tidak mengandung produk toko Anda.'], 403);
+        }
+
+        // Check that store's items are not already completed
+        $storeStatus = $this->getStoreItemStatus($order, $storeMenuIds);
+        if ($storeStatus === 'completed') {
+            return response()->json(['success' => false, 'message' => 'Produk toko Anda sudah dikonfirmasi sebelumnya.'], 422);
+        }
+
+        if ($storeStatus === 'cancelled') {
+            return response()->json(['success' => false, 'message' => 'Pesanan sudah dibatalkan.'], 422);
+        }
+
+        // Mark this store's items as completed
+        $order->items()
+            ->whereIn('menu_id', $storeMenuIds)
+            ->where('status', '!=', 'cancelled')
+            ->update(['status' => 'completed']);
+
+        // Sync overall order status
+        $order->syncStatusFromItems();
+
+        return response()->json(['success' => true, 'message' => 'Pengambilan berhasil dikonfirmasi!']);
     }
 
     // ─── Sales Reports ───

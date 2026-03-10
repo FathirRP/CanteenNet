@@ -418,6 +418,8 @@
             </div>
             <a class="nav-link {{ request()->routeIs('admin.orders*') ? 'active' : '' }}" href="{{ route('admin.orders') }}">
                 <i class="bi bi-receipt"></i> Pesanan
+                @php $pendingOrders = \App\Models\Order::whereNotIn('status', ['completed', 'cancelled'])->count(); @endphp
+                <span class="badge ms-auto" id="adminPendingOrdersBadge" style="background:var(--cn-accent);color:#1a1a1a;font-size:0.65rem;border-radius:50%;width:20px;height:20px;align-items:center;justify-content:center;{{ $pendingOrders > 0 ? 'display:inline-flex;' : 'display:none;' }}">{{ $pendingOrders }}</span>
             </a>
             <a class="nav-link {{ request()->routeIs('admin.topups*') ? 'active' : '' }}" href="{{ route('admin.topups') }}">
                 <i class="bi bi-wallet2"></i> Top-Up

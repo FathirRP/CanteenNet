@@ -272,6 +272,10 @@ class AdminController extends Controller
         $order->items()->update(['status' => $request->status]);
         $order->update(['status' => $request->status]);
 
+        if ($request->expectsJson()) {
+            return response()->json(['success' => true, 'status' => $order->status]);
+        }
+
         return redirect()->back()->with('success', 'Status pesanan berhasil diperbarui.');
     }
 
@@ -287,7 +291,81 @@ class AdminController extends Controller
             $order->payment->update(['status' => 'confirmed']);
         }
 
+        if ($request->expectsJson()) {
+            return response()->json(['success' => true, 'payment_status' => $order->payment_status]);
+        }
+
         return redirect()->back()->with('success', 'Status pembayaran berhasil diperbarui.');
+    }
+
+    // ─── Pickup Verification (Admin) ───
+    public function pickupLookup(Request $request)
+    {
+        $request->validate([
+            'pickup_token' => 'required|string|size:4',
+        ]);
+
+        $order = Order::where('pickup_token', $request->pickup_token)
+            ->whereNotIn('status', ['cancelled'])
+            ->with(['user', 'items.menu.store'])
+            ->first();
+
+        if (!$order) {
+            return response()->json(['found' => false, 'message' => 'Pesanan tidak ditemukan dengan kode tersebut.']);
+        }
+
+        $statusLabels = ['pending' => 'Menunggu', 'confirmed' => 'Dikonfirmasi', 'preparing' => 'Diproses', 'ready' => 'Siap Diambil', 'completed' => 'Selesai', 'cancelled' => 'Dibatalkan'];
+
+        return response()->json([
+            'found' => true,
+            'order' => [
+                'id' => $order->id,
+                'order_number' => $order->order_number,
+                'customer_name' => $order->user->name,
+                'class_name' => $order->class_name,
+                'pickup_time' => $order->pickup_time,
+                'payment_status' => $order->payment_status,
+                'status' => $order->status,
+                'status_label' => $statusLabels[$order->status] ?? $order->status,
+                'already_picked_up' => $order->status === 'completed',
+            ],
+            'items' => $order->items->map(fn($item) => [
+                'name' => $item->menu->name ?? 'Menu dihapus',
+                'store_name' => $item->menu->store->name ?? '-',
+                'image_url' => $item->menu && $item->menu->image ? $item->menu->image_url : null,
+                'quantity' => $item->quantity,
+                'price' => $item->price,
+                'subtotal' => $item->subtotal,
+                'status' => $item->status,
+                'status_label' => $statusLabels[$item->status] ?? $item->status,
+            ])->values(),
+            'total' => $order->total_amount,
+        ]);
+    }
+
+    public function pickupConfirm(Request $request, Order $order)
+    {
+        $request->validate([
+            'pickup_token' => 'required|string|size:4',
+        ]);
+
+        if ($order->pickup_token !== $request->pickup_token) {
+            return response()->json(['success' => false, 'message' => 'Kode pengambilan tidak cocok.'], 422);
+        }
+
+        if ($order->status === 'completed') {
+            return response()->json(['success' => false, 'message' => 'Pesanan sudah dikonfirmasi sebelumnya.'], 422);
+        }
+
+        if ($order->status === 'cancelled') {
+            return response()->json(['success' => false, 'message' => 'Pesanan sudah dibatalkan.'], 422);
+        }
+
+        // Admin marks ALL items as completed
+        $order->items()->where('status', '!=', 'cancelled')->update(['status' => 'completed']);
+        $order->update(['status' => 'completed']);
+
+        return response()->json(['success' => true, 'message' => 'Pengambilan berhasil dikonfirmasi!']);
     }
 
     // ─── Reports ───

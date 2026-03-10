@@ -92,6 +92,8 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
     Route::get('/orders/{order}', [AdminController::class, 'showOrder'])->name('admin.orders.show');
     Route::patch('/orders/{order}/status', [AdminController::class, 'updateOrderStatus'])->name('admin.orders.updateStatus');
     Route::patch('/orders/{order}/payment', [AdminController::class, 'updatePaymentStatus'])->name('admin.orders.updatePayment');
+    Route::post('/orders/pickup/lookup', [AdminController::class, 'pickupLookup'])->name('admin.pickup.lookup');
+    Route::post('/orders/pickup/confirm/{order}', [AdminController::class, 'pickupConfirm'])->name('admin.pickup.confirm');
 
     // Reports
     Route::get('/reports', [AdminController::class, 'reports'])->name('admin.reports');
@@ -151,6 +153,11 @@ Route::middleware(['auth', 'seller'])->prefix('seller')->group(function () {
     Route::get('/orders', [SellerController::class, 'orders'])->name('seller.orders');
     Route::get('/orders/{order}', [SellerController::class, 'showOrder'])->name('seller.orders.show');
     Route::patch('/orders/{order}/status', [SellerController::class, 'updateOrderStatus'])->name('seller.orders.updateStatus');
+    Route::patch('/orders/{order}/payment', [SellerController::class, 'updatePaymentStatus'])->name('seller.orders.updatePayment');
+
+    // Pickup Verification
+    Route::post('/pickup/lookup', [SellerController::class, 'pickupLookup'])->name('seller.pickup.lookup');
+    Route::post('/pickup/confirm/{order}', [SellerController::class, 'pickupConfirm'])->name('seller.pickup.confirm');
 
     // Reports
     Route::get('/reports', [SellerController::class, 'reports'])->name('seller.reports');
